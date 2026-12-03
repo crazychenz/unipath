@@ -16,7 +16,7 @@ import (
 var embeddedVersion string
 
 // version, when non-empty, overrides the embedded version. scripts/build.sh sets it with
-// -ldflags "-X main.version=..." to mark builds that are not an exact release (0.1.0+abc1234).
+// -ldflags "-X main.version=..." to mark builds that are not an exact release (0.1.1+abc1234).
 var version string
 
 func versionString() string {

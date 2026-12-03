@@ -1,6 +1,6 @@
 # Builds a minimal image containing only the static unipath binary.
 #   scripts/build.sh image            (tags unipath:<version>)
-#   docker build --build-arg VERSION=0.1.0 -t unipath .
+#   docker build --build-arg VERSION=0.1.1 -t unipath .
 ARG GO_IMAGE=golang:1.26-bookworm
 
 FROM ${GO_IMAGE} AS build

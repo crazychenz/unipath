@@ -297,6 +297,7 @@ One workflow, [.github/workflows/build-release.yml](.github/workflows/build-rele
 |---|---|
 | `main` | nothing |
 | `publish` | builds and tests everything and uploads the files as workflow artifacts (kept 30 days). No release. |
+| a tag starting with `v` (for example `v0.2.0`) | the same, then creates the GitHub release for that tag, with the Go binaries, the wheel, the sdist and `SHA256SUMS` attached. A name containing a hyphen (`v0.2.0-rc1`) is marked as a pre-release. |
 | a branch starting with `v` (for example `v0.2.0`) | the same, then creates the GitHub release and the tag `v0.2.0` at that commit, with the Go binaries, the wheel, the sdist and `SHA256SUMS` attached. A name containing a hyphen (`v0.2.0-rc1`) is marked as a pre-release. |
 
 What is built and checked:
@@ -304,7 +305,7 @@ What is built and checked:
 - **Go:** `go vet` and `go test`, a compile-only check for other architectures, x64 binaries (`unipath-linux-glibc-amd64`, `unipath-linux-musl-amd64`, `unipath-windows-amd64.exe`), and a smoke test of the Linux binary in a glibc and a musl container.
 - **Python:** the unit tests on Python 3.9 to 3.14, a differential test against the freshly built Go binary, a pure-Python wheel (`py3-none-any`) and an sdist, `twine check`, and an install of the wheel into a clean Python 3.9 environment. A Windows job runs the Windows prober for the first time on real Windows; it is `continue-on-error`, so read its log but it does not block a release.
 
-Version rule: the branch name must be `v<version>`, and both implementations must carry that version, or the build fails before anything is built ([.github/scripts/check-version.sh](.github/scripts/check-version.sh)):
+Version rule: the tag or branch name must be `v<version>`, and both implementations must carry that version, or the build fails before anything is built ([.github/scripts/check-version.sh](.github/scripts/check-version.sh)):
 
 | File | Spelling for `v0.2.0-rc1` |
 |---|---|
@@ -322,8 +323,9 @@ git commit -am "Release 0.2.0"
 # 2. (Optional) dry run: build everything without releasing, then download the artifacts from the Actions run.
 git push origin main:publish
 
-# 3. Push the release branch. This builds, tests and publishes the release.
-git push origin main:v0.2.0
+# 3. Tag the release and push the tag. This builds, tests and publishes the release.
+git tag v0.2.0
+git push origin v0.2.0
 
 # Keep main in step with what was released.
 git push origin main
@@ -331,8 +333,8 @@ git push origin main
 
 Notes:
 
-- The release job creates the tag; do not create `v0.2.0` yourself. After the release the branch `v0.2.0` and the tag `v0.2.0` share a name, so use `refs/tags/v0.2.0` (or `git checkout --detach v0.2.0`) when you mean the tag, and consider deleting the branch afterwards (`git push origin :v0.2.0`; the tag stays).
-- A release is created once per name. To redo one, delete the GitHub release, the tag and the branch, fix, and push again. Prefer a new patch version once anyone may have downloaded it.
+- Releasing from a tag is the recommended way. Pushing a branch `v0.2.0` instead (`git push origin main:v0.2.0`) also works: the release job then creates the tag itself, so do not create the tag yourself in that case. The branch and the tag then share a name, so use `refs/tags/v0.2.0` (or `git checkout --detach v0.2.0`) when you mean the tag, and consider deleting the branch afterwards (`git push origin :v0.2.0`; the tag stays).
+- A release is created once per name. To redo one, delete the GitHub release, the tag and any branch of that name, fix, and push again. Prefer a new patch version once anyone may have downloaded it.
 - `git push origin main:publish` is a fast-forward as long as `main` only moves forward; if `publish` has diverged, add `--force` (only `publish`, never a release branch you have released from).
 - The Python distribution is only attached to the GitHub release. Nothing is uploaded to PyPI.
 - The Python tests run on `ubuntu-24.04` rather than `ubuntu-latest` so every supported Python stays available.

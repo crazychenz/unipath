@@ -17,10 +17,10 @@ A [Dockerfile](Dockerfile) builds a minimal image (about 4 MB: `FROM scratch` pl
 ```sh
 scripts/build.sh image                 # builds unipath:<version>
 # or directly:
-docker build --build-arg VERSION=0.1.0 -t unipath .
+docker build --build-arg VERSION=0.1.1 -t unipath .
 ```
 
-`scripts/build.sh image` tags the image with the version it computes (see "Version locations" below). Docker tags cannot contain `+`, so a development build `0.1.0+abc1234` is tagged `unipath:0.1.0-abc1234`. The `VERSION` build argument is optional: without it the version embedded from `cmd/unipath/VERSION` is used. The Go toolchain image is the `GO_IMAGE` build argument (default `golang:1.26-bookworm`, the same one `scripts/dgo` uses).
+`scripts/build.sh image` tags the image with the version it computes (see "Version locations" below). Docker tags cannot contain `+`, so a development build `0.1.1+abc1234` is tagged `unipath:0.1.1-abc1234`. The `VERSION` build argument is optional: without it the version embedded from `cmd/unipath/VERSION` is used. The Go toolchain image is the `GO_IMAGE` build argument (default `golang:1.26-bookworm`, the same one `scripts/dgo` uses).
 
 `unipath resolve` describes the system it runs on, so inside a container it sees the container's mounts. Mount the path you want resolved, and for the device identity also mount the host's sysfs and udev data (read-only):
 
@@ -37,6 +37,6 @@ The result is the same chain as running the binary on the host, because a bind m
 
 The Go binaries are built and released together with the Python wheel by one GitHub Actions workflow, [../.github/workflows/build-release.yml](../.github/workflows/build-release.yml). Release steps, triggers and version rules are in [../README.md](../README.md#releasing).
 
-The Go-specific part: [cmd/unipath/VERSION](cmd/unipath/VERSION) holds the version (one line, no leading `v`, for example `0.1.0`). It is embedded in the binary and printed by `unipath --version`. A binary built from anywhere other than the commit tagged `v<version>`, or from a dirty tree, reports `<version>+<short sha>` (plus `.dirty`), so a development build cannot be mistaken for a release. The workflow tags its checkout of a release branch locally before building, so release binaries report the plain version.
+The Go-specific part: [cmd/unipath/VERSION](cmd/unipath/VERSION) holds the version (one line, no leading `v`, for example `0.1.1`). It is embedded in the binary and printed by `unipath --version`. A binary built from anywhere other than the commit tagged `v<version>`, or from a dirty tree, reports `<version>+<short sha>` (plus `.dirty`), so a development build cannot be mistaken for a release. The workflow tags its checkout of a release branch locally (a release tag is already there) before building, so release binaries report the plain version.
 
 `scripts/build.sh test` and `scripts/build.sh all` run the same checks locally that the workflow runs.

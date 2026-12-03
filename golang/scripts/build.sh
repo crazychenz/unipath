@@ -70,7 +70,7 @@ cmd_smoke() {
 }
 
 cmd_image() {
-  # Docker tags cannot contain '+', so 0.1.0+abc1234 becomes unipath:0.1.0-abc1234.
+  # Docker tags cannot contain '+', so 0.1.1+abc1234 becomes unipath:0.1.1-abc1234.
   local tag="${version//+/-}"
   docker build --build-arg "VERSION=${version}" -t "unipath:${tag}" .
   echo "built unipath:${tag}"
