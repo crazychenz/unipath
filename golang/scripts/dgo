@@ -1,0 +1,16 @@
+#!/usr/bin/env bash
+# Run a command inside the pinned Go toolchain container (nothing is installed on the host).
+# Usage: scripts/dgo go test ./...
+set -euo pipefail
+GO_IMAGE="${GO_IMAGE:-golang:1.26-bookworm}"
+repo="$(cd "$(dirname "$0")/.." && pwd)"
+cache="${XDG_CACHE_HOME:-$HOME/.cache}/unipath-go"
+mkdir -p "$cache/mod" "$cache/build"
+exec docker run --rm \
+  --user "$(id -u):$(id -g)" \
+  -v "$repo:/src" -w /src \
+  -v "$cache/mod:/gocache/mod" -v "$cache/build:/gocache/build" \
+  -e HOME=/tmp -e GOCACHE=/gocache/build -e GOMODCACHE=/gocache/mod \
+  -e CGO_ENABLED=0 -e GOFLAGS=-buildvcs=false \
+  ${DGO_ENV:+$DGO_ENV} \
+  "$GO_IMAGE" "$@"
