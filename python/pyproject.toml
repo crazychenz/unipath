@@ -1,0 +1,43 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "thirdparty-unipath"
+dynamic = ["version"]
+description = "Universal path grammar: build, parse and resolve unipaths"
+readme = "README.md"
+requires-python = ">=3.9"
+dependencies = []  # standard library only
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Operating System :: POSIX :: Linux",
+    "Operating System :: Microsoft :: Windows",
+    "Typing :: Typed",
+]
+
+[project.scripts]
+unipath = "thirdparty.unipath.cli:main"
+
+[project.optional-dependencies]
+dev = ["ruff", "mypy"]  # optional; the tests need none of these
+
+[tool.setuptools.dynamic]
+version = { attr = "thirdparty.unipath._version.__version__" }
+
+[tool.setuptools.packages.find]
+where = ["src"]
+namespaces = true  # thirdparty/ stays a namespace package: no __init__.py
+
+[tool.setuptools.package-data]
+"thirdparty.unipath" = ["py.typed"]
+
+[tool.ruff]
+target-version = "py39"
+line-length = 110

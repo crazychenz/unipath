@@ -35,47 +35,8 @@ The result is the same chain as running the binary on the host, because a bind m
 
 ## Releasing the tool
 
-The `unipath` command is built and released by GitHub Actions ([../.github/workflows/golang-build.yml](../.github/workflows/golang-build.yml)).
+The Go binaries are built and released together with the Python wheel by one GitHub Actions workflow, [../.github/workflows/build-release.yml](../.github/workflows/build-release.yml). Release steps, triggers and version rules are in [../README.md](../README.md#releasing).
 
-- A push to `main` does nothing.
-- A push to the `publish` branch builds (vet, test, compile-only checks for other architectures, x64 release binaries, a glibc and a musl smoke test) and uploads the binaries as a workflow artifact. No release is created.
-- A tag starting with `v` does the same build and then creates a GitHub release with the binaries and a `SHA256SUMS` file. A tag containing a hyphen (`v0.2.0-rc1`) is marked as a pre-release.
+The Go-specific part: [cmd/unipath/VERSION](cmd/unipath/VERSION) holds the version (one line, no leading `v`, for example `0.1.0`). It is embedded in the binary and printed by `unipath --version`. A binary built from anywhere other than the commit tagged `v<version>`, or from a dirty tree, reports `<version>+<short sha>` (plus `.dirty`), so a development build cannot be mistaken for a release. The workflow tags its checkout of a release branch locally before building, so release binaries report the plain version.
 
-The workflow runs the same `scripts/build.sh` as a local build, inside the pinned `golang` container.
-
-### Version locations
-
-| Where | What |
-|---|---|
-| [cmd/unipath/VERSION](cmd/unipath/VERSION) | the version, one line, no leading `v` (for example `0.1.0`). This is the only file to edit. It is embedded in the binary and printed by `unipath --version`. |
-| git tag `v<version>` | must equal `v` plus the contents of `VERSION`. The workflow fails the tag build if they differ. |
-
-A binary built from anywhere other than the commit tagged `v<version>`, or from a dirty tree, reports `<version>+<short sha>` (plus `.dirty`), so a development build cannot be mistaken for a release.
-
-### Release steps
-
-Run these from the repository root (the workflow lives there and the tag applies to the whole repository).
-
-```sh
-# 1. Set the new version and commit it.
-echo 0.2.0 > golang/cmd/unipath/VERSION
-git commit -am "Release 0.2.0"
-
-# 2. (Optional) Dry run: build everything without releasing, and download the artifact from the Actions run.
-git push origin main:publish
-
-# 3. Tag the commit and push the tag. This builds and publishes the release.
-git tag -a v0.2.0 -m "unipath 0.2.0"
-git push origin v0.2.0
-
-# Keep main in step with what was released.
-git push origin main
-```
-
-Notes:
-
-- `golang/scripts/build.sh test` and `golang/scripts/build.sh all` run the same checks locally before pushing anything.
-- `git push origin main:publish` is a fast-forward as long as `main` only moves forward. If `publish` has diverged, add `--force` (only `publish`, never a release tag).
-- A release is created once per tag. To redo one, delete the GitHub release and the tag (`git push origin :refs/tags/v0.2.0`, `git tag -d v0.2.0`), fix, and tag again. Prefer a new patch version once anyone may have downloaded it.
-- To publish a pre-release, put the suffix in `VERSION` too (`0.2.0-rc1`) and tag `v0.2.0-rc1`.
-- The workflow is Go-specific (`.github/workflows/golang-build.yml`) but its `v*` tag trigger applies repository-wide. If another implementation later needs its own release tags, give each its own tag prefix and change the trigger filters.
+`scripts/build.sh test` and `scripts/build.sh all` run the same checks locally that the workflow runs.

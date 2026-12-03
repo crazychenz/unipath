@@ -2,7 +2,7 @@
 
 Status as of 2026-12-02. Everything below was settled in discussion. Ideas not yet adopted are under **Potential future features** at the end.
 
-Implementations live in subfolders: [golang/](golang/README.md) holds the Go `unipath` command-line tool that produces these paths (usage: [golang/docs/unipath.md](golang/docs/unipath.md)).
+Implementations live in subfolders: [golang/](golang/README.md) holds the Go `unipath` command-line tool that produces these paths (usage: [golang/docs/unipath.md](golang/docs/unipath.md)); [python/](python/README.md) holds a pure-Python library and `unipath` command (package `thirdparty.unipath`) that builds, parses and resolves unipaths, with the differences from the Go tool in [docs/notes/golang-v-python.md](docs/notes/golang-v-python.md).
 
 ## 1. Model
  
@@ -288,3 +288,51 @@ dat+gpg:/?cred.keyid=9F2C4A1E
 
 - **Dynamic defaults:** symbolic values (`last`, `latest`) in canonical form. Comparing a symbolic value with a bound one would give *unknown* until resolved. Not supported for now.
 - **Tape driver:** `dev` to `ns`, with file marks as the namespace keys and the usual implicit select to `dat`, so no model change is expected. Check whether duplicate or overwritten files can reuse `id.occurrence`.
+
+## Releasing
+
+One workflow, [.github/workflows/build-release.yml](.github/workflows/build-release.yml), builds the Go binaries ([golang/](golang/README.md)) and the Python wheel and sdist ([python/](python/README.md)).
+
+| Push to | What happens |
+|---|---|
+| `main` | nothing |
+| `publish` | builds and tests everything and uploads the files as workflow artifacts (kept 30 days). No release. |
+| a branch starting with `v` (for example `v0.2.0`) | the same, then creates the GitHub release and the tag `v0.2.0` at that commit, with the Go binaries, the wheel, the sdist and `SHA256SUMS` attached. A name containing a hyphen (`v0.2.0-rc1`) is marked as a pre-release. |
+
+What is built and checked:
+
+- **Go:** `go vet` and `go test`, a compile-only check for other architectures, x64 binaries (`unipath-linux-glibc-amd64`, `unipath-linux-musl-amd64`, `unipath-windows-amd64.exe`), and a smoke test of the Linux binary in a glibc and a musl container.
+- **Python:** the unit tests on Python 3.9 to 3.14, a differential test against the freshly built Go binary, a pure-Python wheel (`py3-none-any`) and an sdist, `twine check`, and an install of the wheel into a clean Python 3.9 environment. A Windows job runs the Windows prober for the first time on real Windows; it is `continue-on-error`, so read its log but it does not block a release.
+
+Version rule: the branch name must be `v<version>`, and both implementations must carry that version, or the build fails before anything is built ([.github/scripts/check-version.sh](.github/scripts/check-version.sh)):
+
+| File | Spelling for `v0.2.0-rc1` |
+|---|---|
+| [golang/cmd/unipath/VERSION](golang/cmd/unipath/VERSION) | `0.2.0-rc1` |
+| [python/src/thirdparty/unipath/_version.py](python/src/thirdparty/unipath/_version.py) | `0.2.0rc1` (PEP 440 has no hyphen) |
+
+Release steps:
+
+```sh
+# 1. Set both versions and commit.
+echo 0.2.0 > golang/cmd/unipath/VERSION
+sed -i 's/^__version__ = .*/__version__ = "0.2.0"/' python/src/thirdparty/unipath/_version.py
+git commit -am "Release 0.2.0"
+
+# 2. (Optional) dry run: build everything without releasing, then download the artifacts from the Actions run.
+git push origin main:publish
+
+# 3. Push the release branch. This builds, tests and publishes the release.
+git push origin main:v0.2.0
+
+# Keep main in step with what was released.
+git push origin main
+```
+
+Notes:
+
+- The release job creates the tag; do not create `v0.2.0` yourself. After the release the branch `v0.2.0` and the tag `v0.2.0` share a name, so use `refs/tags/v0.2.0` (or `git checkout --detach v0.2.0`) when you mean the tag, and consider deleting the branch afterwards (`git push origin :v0.2.0`; the tag stays).
+- A release is created once per name. To redo one, delete the GitHub release, the tag and the branch, fix, and push again. Prefer a new patch version once anyone may have downloaded it.
+- `git push origin main:publish` is a fast-forward as long as `main` only moves forward; if `publish` has diverged, add `--force` (only `publish`, never a release branch you have released from).
+- The Python distribution is only attached to the GitHub release. Nothing is uploaded to PyPI.
+- The Python tests run on `ubuntu-24.04` rather than `ubuntu-latest` so every supported Python stays available.

@@ -1,0 +1,216 @@
+# Builds the Go binaries and the Python wheel.
+#
+#   push to main              nothing runs
+#   push to `publish`         build and test everything, upload the files as workflow artifacts
+#   push to a branch `v*`     the same, then create the GitHub release (and its tag) named
+#                             after the branch, with the Go binaries, the wheel, the sdist
+#                             and SHA256SUMS attached
+#
+# The branch name must be v<version>; see .github/scripts/check-version.sh.
+# See "Releasing" in README.md.
+name: build and release
+
+on:
+  push:
+    branches: [publish, "v*"]
+
+permissions:
+  contents: read
+
+env:
+  IS_RELEASE: ${{ startsWith(github.ref, 'refs/heads/v') }}
+
+jobs:
+  # ---------------------------------------------------------------- Go
+  go-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: branch name must match the versions of both implementations
+        if: env.IS_RELEASE == 'true'
+        run: .github/scripts/check-version.sh "$GITHUB_REF_NAME"
+
+      # scripts/build.sh runs everything in the pinned golang container, the same as a local build.
+      - name: vet and test
+        run: golang/scripts/build.sh test
+
+      - name: cross-compile check (arm64 and others, compile only)
+        run: golang/scripts/build.sh check
+
+  go-build:
+    needs: go-test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      # build.sh reports the plain version only when HEAD carries the tag v<version>. On a
+      # release branch the tag does not exist yet (the release job creates it), so tag the
+      # checkout locally to get release-numbered binaries.
+      - name: mark the checkout as the release commit
+        if: env.IS_RELEASE == 'true'
+        run: git tag "$GITHUB_REF_NAME" HEAD
+
+      - name: release binaries (x64)
+        run: golang/scripts/build.sh release
+
+      - name: smoke test on glibc and musl
+        run: golang/scripts/build.sh smoke
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: go-binaries
+          path: golang/dist/*
+          if-no-files-found: error
+          retention-days: 30
+
+  # ------------------------------------------------------------ Python
+  python-test:
+    # ubuntu-24.04 rather than ubuntu-latest: it must keep offering every supported Python.
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.9", "3.10", "3.11", "3.12", "3.13", "3.14"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+
+      - name: unit tests
+        working-directory: python
+        env:
+          PYTHONPATH: src
+        run: python -m unittest discover -s tests -t . -v
+
+  python-parity:
+    # Differential test: the Python tool must print what the Go binary prints.
+    needs: go-build
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/download-artifact@v4
+        with:
+          name: go-binaries
+          path: go-dist
+
+      - name: compare with the Go binary
+        working-directory: python
+        env:
+          PYTHONPATH: src
+        run: |
+          chmod +x ../go-dist/unipath-linux-glibc-amd64
+          UNIPATH_GO_BIN="$PWD/../go-dist/unipath-linux-glibc-amd64" python -m unittest tests.test_go_parity -v
+
+  python-windows:
+    # The Windows prober has never run on real Windows. This job runs it, but a failure does
+    # not block the build or the release (continue-on-error); read the log.
+    runs-on: windows-latest
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: platform independent tests
+        working-directory: python
+        shell: bash
+        env:
+          PYTHONPATH: src
+        run: python -m unittest tests.test_windows_logic tests.test_encode tests.test_render tests.test_parse tests.test_validate tests.test_hashing tests.test_partition tests.test_cli -v
+
+      - name: resolve a real file with the ctypes layer
+        working-directory: python
+        shell: bash
+        env:
+          PYTHONPATH: src
+        run: |
+          python -m thirdparty.unipath resolve -v README.md
+          python -m thirdparty.unipath resolve --json README.md
+
+  python-package:
+    needs: python-test
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: branch name must match the versions of both implementations
+        if: env.IS_RELEASE == 'true'
+        run: .github/scripts/check-version.sh "$GITHUB_REF_NAME"
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: build the wheel and the sdist
+        run: |
+          python -m pip install --quiet build twine
+          python -m build python
+          python -m twine check python/dist/*
+          ls -l python/dist
+          ls python/dist/*-py3-none-any.whl   # pure Python: one wheel for every platform
+
+      # Install the wheel into a clean environment on the oldest supported Python.
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.9"
+
+      - name: install the wheel and run it
+        run: |
+          python -m venv "$RUNNER_TEMP/venv"
+          "$RUNNER_TEMP/venv/bin/pip" install --quiet python/dist/*.whl
+          cd "$RUNNER_TEMP"
+          venv/bin/unipath --version
+          venv/bin/unipath index || test $? -eq 1
+          venv/bin/python -c "import thirdparty.unipath as u; print(u.__file__)"
+          # thirdparty is a namespace package: the wheel must not ship thirdparty/__init__.py
+          if [ -e venv/lib/python3.9/site-packages/thirdparty/__init__.py ]; then
+            echo "::error::the wheel ships thirdparty/__init__.py"; exit 1
+          fi
+          echo hello > hello.txt
+          venv/bin/unipath resolve --brief hello.txt || test $? -eq 2
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: python-dist
+          path: python/dist/*
+          if-no-files-found: error
+          retention-days: 30
+
+  # ----------------------------------------------------------- Release
+  release:
+    if: startsWith(github.ref, 'refs/heads/v')
+    needs: [go-build, python-test, python-parity, python-package]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: release
+          merge-multiple: true
+
+      - name: checksums
+        working-directory: release
+        run: |
+          ls -l
+          sha256sum -- * > SHA256SUMS
+
+      # The release creates the tag v<version> at the commit that was built. The branch and
+      # the tag then share a name; refer to the tag as refs/tags/<name> where it matters.
+      - name: create the GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          prerelease=""
+          case "$GITHUB_REF_NAME" in *-*) prerelease="--prerelease" ;; esac
+          gh release create "$GITHUB_REF_NAME" release/* \
+            --target "$GITHUB_SHA" \
+            --title "unipath ${GITHUB_REF_NAME#v}" \
+            --generate-notes $prerelease
