@@ -99,7 +99,7 @@ func networkElement(m *Mount, nsPath string) (grammar.Element, bool) {
 		if !ok || host == "" {
 			return grammar.Element{}, false
 		}
-		el := grammar.Element{Type: "ns", Driver: "smb", Native: true, Authority: host,
+		el := grammar.Element{Type: "ns", Driver: "smb", Native: true, Authority: strings.ToLower(host),
 			Name: path.Join(strings.Trim(share, "/"), nsPath)}
 		for _, kv := range strings.Split(m.SuperOpts, ",") {
 			if k, v, ok := strings.Cut(kv, "="); ok && (k == "username" || k == "user") && v != "" {
@@ -116,7 +116,7 @@ func networkElement(m *Mount, nsPath string) (grammar.Element, bool) {
 		if nsPath != "" {
 			name = path.Join(name, nsPath)
 		}
-		return grammar.Element{Type: "ns", Driver: "nfs", Native: true, Authority: host, Name: name}, true
+		return grammar.Element{Type: "ns", Driver: "nfs", Native: true, Authority: strings.ToLower(host), Name: name}, true
 	}
 	return grammar.Element{}, false
 }

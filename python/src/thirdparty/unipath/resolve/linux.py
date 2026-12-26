@@ -43,7 +43,7 @@ def network_element(mount: Mount, ns_path: str) -> Optional[Element]:
         if not slash or not host:
             return None
         element = Element(
-            ElementType.NS, "smb", native=True, authority=host, name=_join(share.strip("/"), ns_path)
+            ElementType.NS, "smb", native=True, authority=host.lower(), name=_join(share.strip("/"), ns_path)
         )
         for option in mount.super_opts.split(","):
             key, eq, value = option.partition("=")
@@ -57,7 +57,7 @@ def network_element(mount: Mount, ns_path: str) -> Optional[Element]:
         name = export.strip("/")
         if ns_path:
             name = _join(name, ns_path)
-        return Element(ElementType.NS, "nfs", native=True, authority=host, name=name)
+        return Element(ElementType.NS, "nfs", native=True, authority=host.lower(), name=name)
     return None
 
 

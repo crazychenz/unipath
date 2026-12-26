@@ -40,6 +40,9 @@ type Driver struct {
 	References []string
 }
 
+// Unknown is the driver of dev+unknown: a step that is there and cannot be named.
+const Unknown = "unknown"
+
 var drivers = map[string]*Driver{}
 
 func add(d Driver) { drivers[d.Type+"+"+d.Name] = &d }
@@ -58,6 +61,13 @@ func init() {
 		add(Driver{Type: "ns", Name: n, Time: UnixSeconds})
 	}
 	add(Driver{Type: "ns", Name: "ntfs", Time: FileTime})
+	// Stands for a step that resolve could not name (README section 2).
+	add(Driver{Type: "dev", Name: Unknown})
+	// An archive may have a name twice: the last one is the default, as with a plain GNU tar extract.
+	for _, n := range []string{"zip", "tar"} {
+		add(Driver{Type: "ns", Name: n, Defaults: map[string]string{"id.occurrence": "last"}})
+	}
+	add(Driver{Type: "dat", Name: "gzip"})
 	// pparse selectors (PPARSE-DRAFT.md): byte ranges, parse-tree nodes, named format parts.
 	add(Driver{Type: "dat", Name: "slice"})
 	add(Driver{Type: "ns", Name: "pparse"})

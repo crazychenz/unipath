@@ -33,6 +33,7 @@ A universal path is a chain of encapsulations. There are three types:
 | root remote namespace | s3, ftp | none to ns |
 
 - There is no "attach image" step: a raw image is just data.
+- **Unknown step:** `dev+unknown:/` stands where a program that builds a chain knows that there is something between two elements, and can't say what: a partition table of an unknown kind, or a volume on more than one device. It is written only between elements; a chain whose beginning is missing starts with something that isn't a root, which shows by itself. A chain with this step is never valid, has no identity (section 4), and is *unknown* in every comparison (section 6).
 - A registry declares each driver's input and output types and validates chains. For example, `s3` can only be first, and an `ns` element mid-chain needs a non-root path because it must select data for the next element. Only the last element may end at a directory or a namespace root.
 
 ## 3. Syntax
@@ -104,7 +105,7 @@ An importer may also recognize an equivalent spelling in another scheme and rewr
   - A physical root has no parent, so its UUID is minted when first seen, and everything below it derives from that.
   - The identity string is a fixed serialization, separate from the display canonical form, so cosmetic changes (escaping, key order, brief-form rules) cannot change UUIDs. The UUIDv5 namespace is a constant frozen in the spec.
   - It contains the driver name, the normalized locator (path plus native query keys), and the selecting `id.` filters. It excludes `is.`, `hint.`, and `cred.`, which describe or reference an entity rather than identify it.
-  - For an alternate-key family it contains only the family's declared primary key (section 7), not every known key, so an unresolved path and its resolved form derive the same UUID. If the primary key is not yet known, the entity cannot be derived until resolved.
+  - For an alternate-key family it contains only the family's declared primary key (section 7), not every known key, so an unresolved path and its resolved form derive the same UUID. If the primary key is not yet known, the entity cannot be derived until resolved: a program reports that, and does not leave the key out.
   - A UUID is computed once at insertion and stored, never recomputed.
 - Defaults are static. Canonical form contains only bound values, with no symbolic ones such as `latest`.
 
@@ -142,6 +143,7 @@ Reserved for a later revision: `id.state` and `id.time`. Pins are not part of th
 ### Asserting (`is.`)
 
 - `is.hash`, `is.size`, `is.mtime`, `is.ctime`, `is.inode`
+- `is.variant`: the version or kind of a format, a word that the format's reader defines and that anybody can read off the bytes again, such as `protocol-4` for a pickle. It stands on the element that names the format
 - Namespace facts: `is.case`, `is.encoding`, `is.view` (Joliet, Rock Ridge, 8.3 aliases), `is.ptype`
 - Timestamps are the driver's native value, an integer by default. The driver interprets it, and a string is used only when the driver's native form is a string.
 **`is.hash=algo:length:offset:value,...`**
@@ -159,6 +161,23 @@ Reserved for a later revision: `id.state` and `id.time`. Pins are not part of th
 Embedded identifiers that are evidence, not identity, because clones copy them: `hint.serial`, `hint.model`, `hint.disc_id`, `hint.volume_id`, `hint.fs_uuid`, `hint.etag`, `hint.region`, `hint.backing` (the backing file reference in a layered disk image such as qcow2).
 
 A layered image's backing file is not selected through unipath. The driver reads the overlay in place and follows the embedded reference itself, and a missing backing file is the driver's error to report, not something unipath repairs.
+
+**Hints of a search.** A program that finds a format inside of unknown bytes writes a chain that ends with `dat+slice` for the place and `ns+FORMAT` or `dat+FORMAT` for what it found. How it came to that goes into hints on the last element:
+
+| Key | Value | Written when |
+|---|---|---|
+| `hint.by` | what decided it, 1 to 8 words with commas between them, such as `end-record` | the search gives its reasons |
+| `hint.end` | `claimed` (a header says where the format ends), `open` (nobody knows) or `cut` (there are more bytes than are here) | the end was not found and checked |
+| `hint.also` | other formats that fit as well, at most 8 names, sorted, with commas between them | there are any |
+| `hint.name` | the format that the file name suggests | the contents say something else |
+
+- A word has 1 to 32 characters from `a` to `z`, `0` to `9`, `-` and `.`, and the name of a format also `_`. It is never text from the data that was searched.
+- **`is.` or `hint.`?** If anybody can check it again from the bytes, and a mismatch would mean another object, it is `is.`. What is about the search itself is `hint.`, and a wrong guess there never makes a path unusable.
+- Like all of these keys, they are not in the identity string: a finding has the same UUID with and without its reasons. A changed `length` in the slice does change it, since that chooses the bytes.
+
+    file:///disk.img#dat+slice:/?length=348&offset=1000#ns+zip:/?hint.by=end-record,directory
+    file:///blob.bin#dat+slice:/?length=725&offset=100#ns+pickle:/?hint.by=opcode-walk&is.variant=protocol-4
+    file:///blob.bin#dat+slice:/?length=88&offset=4096#ns+safetensors:/?hint.by=header&hint.end=claimed
 
 ### Credential references (`cred.`)
 
@@ -305,19 +324,21 @@ What is built and checked:
 - **Go:** `go vet` and `go test`, a compile-only check for other architectures, x64 binaries (`unipath-linux-glibc-amd64`, `unipath-linux-musl-amd64`, `unipath-windows-amd64.exe`), and a smoke test of the Linux binary in a glibc and a musl container.
 - **Python:** the unit tests on Python 3.9 to 3.14, a differential test against the freshly built Go binary, a pure-Python wheel (`py3-none-any`) and an sdist, `twine check`, and an install of the wheel into a clean Python 3.9 environment. A Windows job runs the Windows prober for the first time on real Windows; it is `continue-on-error`, so read its log but it does not block a release.
 
-Version rule: the tag or branch name must be `v<version>`, and both implementations must carry that version, or the build fails before anything is built ([.github/scripts/check-version.sh](.github/scripts/check-version.sh)):
+Version rule: the tag or branch name must be `v<version>`, and all three implementations must carry that version, or the build fails before anything is built ([.github/scripts/check-version.sh](.github/scripts/check-version.sh)):
 
 | File | Spelling for `v0.2.0-rc1` |
 |---|---|
 | [golang/cmd/unipath/VERSION](golang/cmd/unipath/VERSION) | `0.2.0-rc1` |
 | [python/src/thirdparty/unipath/_version.py](python/src/thirdparty/unipath/_version.py) | `0.2.0rc1` (PEP 440 has no hyphen) |
+| [rust/Cargo.toml](rust/Cargo.toml) (and `Cargo.lock`, which `cargo` writes) | `0.2.0-rc1` |
 
 Release steps:
 
 ```sh
-# 1. Set both versions and commit.
+# 1. Set the three versions and commit.
 echo 0.2.0 > golang/cmd/unipath/VERSION
 sed -i 's/^__version__ = .*/__version__ = "0.2.0"/' python/src/thirdparty/unipath/_version.py
+sed -i '0,/^version = .*/s//version = "0.2.0"/' rust/Cargo.toml && (cd rust && cargo update --offline --workspace)
 git commit -am "Release 0.2.0"
 
 # 2. (Optional) dry run: build everything without releasing, then download the artifacts from the Actions run.

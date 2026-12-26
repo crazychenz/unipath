@@ -41,9 +41,8 @@ class ParseTest(unittest.TestCase):
         brief = chain.render(Form.BRIEF)
         self.assertIn("#gpt:", brief)
         self.assertIn("is.hash=md5:aa,sha256:bb", brief)
-        # zip is not registered, so brief form keeps ns+zip and parses without help
-        again = parse_chain(brief, strict=False)
-        self.assertEqual(again, chain)
+        self.assertIn("#zip:/docs/b.txt#", brief)  # the default id.occurrence=last is left out
+        self.assertEqual(parse_chain(brief).canonicalize().render(), chain.render())
 
     def test_native_key_escape_and_structure(self):
         e = parse_element(

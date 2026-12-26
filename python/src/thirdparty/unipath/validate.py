@@ -35,6 +35,8 @@ def check(chain: Chain) -> List[Problem]:
             flowing = None
             continue
         driver = _find_driver(item, index, problems)
+        if item.type.value == "dev" and item.driver == registry.UNKNOWN:
+            problems.append(Problem(index, "error", "a step is missing here: the chain is not complete"))
         if item.type.value == "dev" and item.name != "":
             problems.append(Problem(index, "error", "a device element always has the path '/'"))
         if item.type.value == "ns" and not last and item.name == "":

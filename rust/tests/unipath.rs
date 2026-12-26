@@ -53,16 +53,20 @@ fn brief_form_and_json_arrays() {
         "nvme:?hint.model=Samsung%20SSD%20980&hint.serial=S64DNX0T123456\
 #gpt:?id.guid=5e2a9a6c-1f08-4b7d-8c41-0d52aa77f19b&id.index=2\
 #ext4:/home/me/a.zip?is.inode=1310725&is.mtime=1764323998\
-#ns+zip:/docs/b.txt?id.occurrence=last\
+#zip:/docs/b.txt\
 #dat:?is.hash=md5:aa,sha256:bb&is.size=9120"
     );
-    assert_eq!(parse_chain(&brief, &reg, false).unwrap(), chain);
+    // The default id.occurrence=last is left out, and is all that differs when read again.
+    let again = parse_chain(&brief, &reg, true).unwrap();
+    assert_eq!(again.render(Form::Canonical, &reg), NVME.replace("?id.occurrence=last", ""));
+    assert_eq!(again.canonicalize(&reg), chain);
 
     let items = ["dvdrom:?id.session=1", "iso9660:/archives/a.zip", "zip:/b.txt"];
-    // zip is not registered: brief needs ns+zip.
-    assert!(parse_elements(&items, &reg, true).is_err());
-    let chain = parse_elements(&items[..2], &reg, true).unwrap();
-    assert_eq!(chain.to_strings(Form::Brief, &reg), items[..2]);
+    let chain = parse_elements(&items, &reg, true).unwrap();
+    assert_eq!(chain.to_strings(Form::Brief, &reg), items);
+    // rar is not registered: brief needs ns+rar.
+    assert!(parse_elements(&["rar:/b.txt"], &reg, true).is_err());
+    assert_eq!(chain.to_strings(Form::Canonical, &Registry::empty())[2], "ns+zip:/b.txt");
 }
 
 #[test]
@@ -157,9 +161,10 @@ fn go_parity_corpus() {
             continue;
         }
         let want = Item::Element(sorted(e));
-        for s in [canon, brief] {
-            assert_eq!(parse_element(s, &reg, true).unwrap(), want, "row {n}: {s}");
-        }
+        assert_eq!(parse_element(canon, &reg, true).unwrap(), want, "row {n}: {canon}");
+        // Brief form leaves defaults out; canonicalize() writes them again.
+        let read = |s: &str| Chain(vec![parse_element(s, &reg, true).unwrap()]).canonicalize(&reg);
+        assert_eq!(read(brief), read(canon), "row {n}: {brief}");
     }
 }
 

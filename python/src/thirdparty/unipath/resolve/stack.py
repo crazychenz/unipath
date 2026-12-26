@@ -12,7 +12,7 @@ from typing import Callable, Dict, List, Optional, Tuple
 from thirdparty.unipath.model import Element, ElementType
 from thirdparty.unipath.partition import gpt, mbr
 from thirdparty.unipath.resolve import sysfs
-from thirdparty.unipath.resolve.common import DEFAULT_MAX_DEPTH, ResolveOptions, ResolveResult
+from thirdparty.unipath.resolve.common import DEFAULT_MAX_DEPTH, ResolveOptions, ResolveResult, with_gap
 
 MAX_STACK_DEPTH = 16
 
@@ -81,7 +81,7 @@ class StackWalker:
             parent, parent_ok = self.dev_chain(number[0], number[1], level + 1)
             element = self.part_element(sys_path, name, parent_sys, parent_name, udev)
             if element is None:
-                return parent, False
+                return with_gap(parent), False
             return parent + [element], parent_ok
         return self.disk_chain(sys_path, name, udev, level)
 
@@ -177,7 +177,7 @@ class StackWalker:
             self.warn(
                 "%s spans %d underlying devices; the chain follows only the first" % (name, len(slaves))
             )
-            ok = False
+            chain, ok = with_gap(chain), False
         return chain, ok
 
     def dm_chain(self, sys_path: str, name: str, level: int) -> Tuple[Chain, bool]:
@@ -192,20 +192,20 @@ class StackWalker:
             formatted = sysfs.format_uuid(parts[2]) if len(parts) >= 3 else None
             if not formatted:
                 self.warn('cannot read the LUKS uuid of %s from "%s"' % (name, uuid))
-                return below, False
+                return with_gap(below), False
             element = _dev("luks").with_filter("id.uuid", formatted, "dm")
         elif uuid.startswith("LVM-"):
             rest = uuid[len("LVM-") :]
             if len(rest) < 64:
                 self.warn('cannot read the LVM uuid of %s from "%s"' % (name, uuid))
-                return below, False
+                return with_gap(below), False
             element = _dev("lvm").with_filter("id.uuid", sysfs.format_lvm_uuid(rest[32:64]) or "", "dm")
             vg_lv = sysfs.split_lvm_name(dm_name)
             if vg_lv:
                 element = element.with_filter("id.name", vg_lv, "dm")
         else:
             self.warn('device-mapper target of %s (uuid "%s") is not LUKS or LVM' % (name, uuid))
-            return below, False
+            return with_gap(below), False
         return below + [element], ok
 
     def md_chain(self, sys_path: str, name: str, udev: Dict[str, str], level: int) -> Tuple[Chain, bool]:
@@ -213,7 +213,7 @@ class StackWalker:
         uuid = udev.get("MD_UUID", "")
         if not uuid:
             self.warn("no array uuid for %s (no udev data)" % name)
-            return below, False
+            return with_gap(below), False
         return below + [_dev("md").with_filter("id.uuid", uuid, "udev")], ok
 
     # --- partitions ---
@@ -281,7 +281,8 @@ class StackWalker:
             or (table.scheme == "dos" and not table.has_signature)
         ):
             try:
-                table, source = self.read_table(parent_sys, parent_name, part_sys), "gpt"
+                table = self.read_table(parent_sys, parent_name, part_sys)
+                source = "gpt" if table.scheme == "gpt" else "mbr"
             except (OSError, gpt.BadGPT, mbr.NotMBR, ValueError) as err:
                 if table.scheme == "":
                     self.warn(

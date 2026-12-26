@@ -1,16 +1,24 @@
 #!/usr/bin/env bash
 # Run a command inside the pinned Go toolchain container (nothing is installed on the host).
+# The whole repository is mounted: the tests read ../testdata. CONTAINER is docker or podman;
+# default: docker if it can be used here, else podman. GOCACHE_DIR holds the modules and the
+# build cache; DGO_ARGS are more arguments for the container command, such as --network=none.
 # Usage: scripts/dgo go test ./...
 set -euo pipefail
 GO_IMAGE="${GO_IMAGE:-golang:1.26-bookworm}"
-repo="$(cd "$(dirname "$0")/.." && pwd)"
-cache="${XDG_CACHE_HOME:-$HOME/.cache}/unipath-go"
+repo="$(cd "$(dirname "$0")/../.." && pwd)"
+cache="${GOCACHE_DIR:-${XDG_CACHE_HOME:-$HOME/.cache}/unipath-go}"
+if [ -z "${CONTAINER:-}" ]; then
+  if docker info >/dev/null 2>&1; then CONTAINER=docker; else CONTAINER=podman; fi
+fi
+# In rootless podman, root in the container is the user outside; with docker it would be root.
+if [ "$(basename "$CONTAINER")" = podman ]; then user=0:0; else user="$(id -u):$(id -g)"; fi
 mkdir -p "$cache/mod" "$cache/build"
-exec docker run --rm \
-  --user "$(id -u):$(id -g)" \
-  -v "$repo:/src" -w /src \
+exec "$CONTAINER" run --rm \
+  --user "$user" \
+  -v "$repo:/src" -w /src/golang \
   -v "$cache/mod:/gocache/mod" -v "$cache/build:/gocache/build" \
   -e HOME=/tmp -e GOCACHE=/gocache/build -e GOMODCACHE=/gocache/mod \
   -e CGO_ENABLED=0 -e GOFLAGS=-buildvcs=false \
-  ${DGO_ENV:+$DGO_ENV} \
+  ${DGO_ENV:+$DGO_ENV} ${DGO_ARGS:+$DGO_ARGS} \
   "$GO_IMAGE" "$@"

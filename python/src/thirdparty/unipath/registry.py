@@ -16,6 +16,8 @@ UNIX_SECONDS = "unix"
 FILETIME = "filetime"  # Windows FILETIME: 100 ns ticks since 1601-01-01 UTC
 _FILETIME_EPOCH_OFFSET = 11644473600  # seconds from 1601 to 1970
 
+UNKNOWN = "unknown"  # dev+unknown: a step that is there and cannot be named
+
 ENTRY_POINT_GROUP = "thirdparty.unipath.drivers"
 
 
@@ -152,6 +154,12 @@ def _register_standard_drivers() -> None:
     for name in _FILE_SYSTEMS:
         register_driver(Driver("ns", name, block_inputs))
     register_driver(Driver("ns", "ntfs", block_inputs, time_encoding=FILETIME))
+    # Stands for a step that resolve could not name; validate refuses a chain with it (README section 2).
+    register_driver(Driver("dev", UNKNOWN, block_inputs))
+    # An archive may have a name twice: the last one is the default, as with a plain GNU tar extract.
+    for name in ("zip", "tar"):
+        register_driver(Driver("ns", name, block_inputs, defaults=(("id.occurrence", "last"),)))
+    register_driver(Driver("dat", "gzip", input_types=("dat",)))
     # pparse selectors (PPARSE-DRAFT.md): byte ranges, parse-tree nodes, named format parts.
     register_driver(Driver("dat", "slice", input_types=("dat",)))
     register_driver(Driver("ns", "pparse", input_types=("dat",)))

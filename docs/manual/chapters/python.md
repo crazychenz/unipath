@@ -72,7 +72,7 @@ It's one file. In the glued version it has become two steps, and whoever follows
 
 `parse_chain` takes a unipath in either form, and `parse_elements` takes a list of steps. You get back the same objects that you would have built, and all names are readable text again. Nothing in there is still encoded.
 
-One surprise: reading a brief unipath with a driver that the package doesn't know is an error. The reason is `ns+zip:/a` against `zip:/a`. With the type in front, the program doesn't have to know what a ZIP is. Without it, it does. This is one more reason to store the canonical form.
+One surprise: reading a brief unipath with a driver that the package doesn't know is an error. The reason is `ns+rar:/a` against `rar:/a`. With the type in front, the program doesn't have to know what a RAR is. Without it, it does. This is one more reason to store the canonical form.
 
 ## Checking one
 
@@ -99,7 +99,7 @@ for text in sys.argv[1:]:
 ```
 
 ```console
-$ python3 check.py 'dev+usb:/#dev+mbr:/?id.index=1#ns+vfat:/letter.txt' 'ns+vfat:/letter.txt' 'dev+usb:/#ns+vfat:/#dat:/' 'file:/a#dat+slice:/?offset=4' 'file:/a#ns+zip:/b' 'usb'
+$ python3 check.py 'dev+usb:/#dev+mbr:/?id.index=1#ns+vfat:/letter.txt' 'ns+vfat:/letter.txt' 'dev+usb:/#ns+vfat:/#dat:/' 'file:/a#dat+slice:/?offset=4' 'file:/a#ns+rar:/b' 'usb'
 dev+usb:/#dev+mbr:/?id.index=1#ns+vfat:/letter.txt
    fine
 ns+vfat:/letter.txt
@@ -108,13 +108,13 @@ dev+usb:/#ns+vfat:/#dat:/
    step 2, error: an ns element in the middle needs a non-root path to select data
 file:/a#dat+slice:/?offset=4
    step 2, error: dat+slice takes exactly the keys offset and length
-file:/a#ns+zip:/b
-   step 2, info: driver 'zip' is not registered; its transitions are not checked
+file:/a#ns+rar:/b
+   step 2, info: driver 'rar' is not registered; its transitions are not checked
 usb
    can't be read: not an element: expected scheme:...
 ```
 
-The second has no beginning. The third has a file system in the middle, and doesn't say which file. In the fourth, a range of bytes has no length. The fifth is allowed, with a remark that nobody checked the ZIP step, since that driver isn't registered. The last isn't a unipath at all.
+The second has no beginning. The third has a file system in the middle, and doesn't say which file. In the fourth, a range of bytes has no length. The fifth is allowed, with a remark that nobody checked the RAR step, since that driver isn't registered. The last isn't a unipath at all.
 
 Nothing checks a chain behind your back. `resolve` has to be able to give you half a chain, so checking is up to you. If you want to stop at the first problem, call `require_valid()`, which raises an error.
 
@@ -151,14 +151,14 @@ If you have a format of your own, you can register it. Then chains with it can b
 
 ```python
 # driver.py
-"""Registers a driver for ZIP files, and uses it."""
+"""Registers a driver for RAR files, and uses it."""
 from thirdparty.unipath import Form, parse_chain
 from thirdparty.unipath.registry import Driver, register_driver
 
-register_driver(Driver("ns", "zip", input_types=("dat",),
+register_driver(Driver("ns", "rar", input_types=("dat",),
                        defaults=(("id.occurrence", "last"),)))
 
-chain = parse_chain("file:/a.zip#zip:/b.txt")
+chain = parse_chain("file:/a.rar#rar:/b.txt")
 print(chain.canonicalize())
 print(chain.canonicalize().render(Form.BRIEF))
 print(chain.validate())
@@ -166,8 +166,8 @@ print(chain.validate())
 
 ```console
 $ python3 driver.py
-file:/a.zip#ns+zip:/b.txt?id.occurrence=last
-file:/a.zip#zip:/b.txt
+file:/a.rar#ns+rar:/b.txt?id.occurrence=last
+file:/a.rar#rar:/b.txt
 []
 ```
 

@@ -45,20 +45,20 @@ The checksum is gone. The size is still there, and it's the one from the first l
 
 There's one more detail in those lines. The questions go to the open file, `handle.fileno()`, and not to its name. While you're reading, somebody could put another file in its place under the same name. The open file stays the one you opened.
 
-## A gap
+## Before the first byte
 
-That idea isn't carried through to the end, though. The date and the inode number in the step before come from an earlier look, at stop 2 of the tour. Between that look and the opening of the file there's a little time. A script can step in exactly there, and swap the file:
+The date and the inode number in the step before come from an earlier look, at stop 2 of the tour. Between that look and the opening of the file there's a little time. A script can step in exactly there, and swap the file:
 
 ```console
 $ python3 swap.py
 inode in the chain is the file's: False
-size in the chain is the file's:  True
-warnings: []
+checksum in the chain: None
+warnings: ['file changed before hashing, hash omitted']
 ```
 
-The chain now describes a file that never existed. It has the inode number of the old letter and the contents of the new one, and there's no warning. In practice, that takes very bad luck, or somebody who tries often. Editors and package managers do replace files in this way all the time, though, so it's not only a thought.
+If that went unnoticed, the chain would describe a file that never existed, with the inode number of the old letter and the contents of the new one. It takes bad luck, or somebody who tries often. But editors and package managers replace files in this way all the time.
 
-The cure would be small: compare the inode and date of the open file with those from the first look, and leave out the checksum if they aren't the same. If you want a first change to make in this code, this is a good one. Make it in Go as well, where `hashFile` has the same gap.
+So the open file is compared with the first look before anything is read. The inode number, the date and the size have to be the same. If one of them isn't, there's no checksum, and what remains in the chain is all from the first look. It's out of date, but it was true once, and all of it at the same moment.
 
 ## A table with a copy
 
@@ -111,7 +111,7 @@ if num_entries * entry_size > MAX_ENTRIES_BYTES:
 | --- | --- |
 | a file that's being written | size and date before and after; no checksum if they differ |
 | a file that's swapped during reading | questions go to the open file |
-| a file that's swapped just before | nothing yet: see "A gap" |
+| a file that's swapped just before | inode, date and size compared with the first look |
 | something that isn't a plain file, such as a pipe that never ends | asked again after opening |
 | a file too large to read | `--max-bytes`, `--no-hash` |
 | a damaged table | two checksums, a copy, and no answer if both fail |
@@ -128,4 +128,4 @@ A checksum takes time, and in that time a file can change. So unipath looks befo
 
 1. Run `unipath resolve` on a log file that's being written to. How often do you get a checksum?
 2. Why isn't it enough to compare the size before and after? *(A change in the middle of a file leaves the size as it is.)*
-3. Write the change for the gap, and use `swap.py` to show that it works.
+3. Take the comparison out of `hash_file`, and run `swap.py` again. What does the chain claim?

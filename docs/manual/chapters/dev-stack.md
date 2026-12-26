@@ -116,8 +116,9 @@ Now for Schliemann's mistake. We take away udev's notes about the partition. The
 $ rm pc/run/udev/data/b259:2
 $ unipath resolve --sysroot pc -bl home/letter.txt | cut -c1-72; echo "exit ${PIPESTATUS[0]}"
 unipath: home/letter.txt: warn: partition table type of nvme0n1p2 unknown: no udev data and cannot read the disk ([Errno 2] No such file or directory: 'pc/dev/nvme0n1')
-unipath: home/letter.txt: partial: the chain below does not start at a root
+unipath: home/letter.txt: partial: the chain below has steps missing
 nvme:?hint.model=Samsung%20SSD%20980&hint.serial=S64DNX0T123456
+unknown:
 luks:?id.uuid=01234567-89ab-cdef-0123-456789abcdef
 lvm:?id.name=laptop/home&id.uuid=AbCdEf-GhIj-KlMn-OpQr-StUv-WxYz-012345
 ext4:/letter.txt?is.inode=3453694&is.mtime=1764323998
@@ -125,11 +126,13 @@ dat:?is.hash=sha256:5891b5b522d5df086d0ff0b110fbd9d21bb4fc7163af34d08286
 exit 2
 ```
 
-There's a layer missing between the first two lines, and the chain doesn't show it. It claims that the encrypted container is directly on the SSD. You could even check it with `validate`, and it would be fine, since a container *may* be directly on a disk.
+The second line is the hole. `dev+unknown:/` stands for a step that must be there and can't be named. Without it, the chain would claim that the encrypted container is directly on the SSD, and nobody would object, since a container *may* be directly on a disk. With it, `validate` refuses the chain: a step is missing here.
 
-The warning says what happened, and the exit status is 2. But a program that saves only the line has saved a wrong address. If you work on this code, treat that as the most dangerous thing in it. Never return steps without the flag, and never drop the flag on the way up.
+The warning says what happened, and the exit status is 2. But a program may save only the line, and then the line has to tell the truth by itself. If you work on this code, treat that as the most dangerous thing in it. A function that gives up on a layer hands back what's below through `with_gap`, which adds the mark, and the flag beside it.
 
-> **Rule.** An answer with a hole in it must not look like an answer without one. If the form can't show the hole, something else has to travel with it.
+Nothing is added if there's nothing below. A chain that begins with `ext4` or `lvm` shows by itself that its start is missing, because neither can be first.
+
+> **Rule.** An answer with a hole in it must not look like an answer without one.
 
 ## What it guards against
 
@@ -139,7 +142,7 @@ The warning says what happened, and the exit status is 2. But a program that sav
 | images within images | at most 8 files |
 | an image that was deleted while it's mounted | Linux marks it `(deleted)`; warning, partial |
 | virtual devices without anything behind them | a list of names: `nbd`, `zram`, `ram`; warning, partial |
-| an unknown kind of layer | warning, partial; what's below is kept |
+| an unknown kind of layer | warning, partial; what's below is kept, with `dev+unknown:/` after it |
 | a value in `/sys` that isn't a number | checked before it's used; that fact is left out |
 
 ## Where it is in the code
@@ -162,4 +165,4 @@ The walk goes from the file system down to a device with nothing under it, and a
 
 1. Restore the computer with `python3 make_files.py .`, and give the USB stick no entry in `pc/run/udev`. What happens to its serial number?
 2. Why does `loop_chain` turn off the checksum for the file behind the image? *(It could be a disk image of a terabyte, and the checksum would describe the whole image, not your file.)*
-3. How would you change the output so that the missing layer is visible in the line itself? What would other programs do with such a line?
+3. Pass the line with `unknown:` to a program that doesn't know the mark. What should it do? *(It has no driver of that name, so it can't follow the chain any further. That's the right answer, for the wrong reason.)*

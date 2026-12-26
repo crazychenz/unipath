@@ -41,7 +41,7 @@ class ResolveResult:
     kind: str = ""  # file, dir, other
     elements: List[Element] = field(default_factory=list)
     diags: List[Diag] = field(default_factory=list)
-    # Partial: the chain does not start at a root, so it is not a valid unipath.
+    # Partial: steps are missing at the start or, as dev+unknown, in the middle. Not a valid unipath.
     partial: bool = False
 
     @property
@@ -84,9 +84,30 @@ class Facts:
         return "other"
 
 
-def hash_file(path: str, algorithms: Sequence[str], res: ResolveResult):
-    """Open path once, hash it, and return (sums, size) only if the file did not
-    change underneath us. Otherwise warn and return None."""
+def is_gap(element: Element) -> bool:
+    return element.type is ElementType.DEV and element.driver == registry.UNKNOWN
+
+
+def with_gap(elements: List[Element]) -> List[Element]:
+    """The chain with dev+unknown at its end, for a step that is there and cannot be named
+    (README section 2). An empty chain stays empty: it shows by itself that its start is missing."""
+    if not elements or is_gap(elements[-1]):
+        return elements
+    return elements + [Element(ElementType.DEV, registry.UNKNOWN)]
+
+
+def _same_file(facts: Facts, st: os.stat_result) -> bool:
+    """Is the open file the one that facts describe?"""
+    return (
+        (facts.inode is None or facts.inode == st.st_ino)
+        and facts.mtime_ns == st.st_mtime_ns
+        and facts.size == st.st_size
+    )
+
+
+def hash_file(path: str, algorithms: Sequence[str], facts: Facts, res: ResolveResult):
+    """Open path once, hash it, and return (sums, size) only if it is still the file
+    that facts describe and did not change underneath us. Otherwise warn and return None."""
     try:
         handle = open(path, "rb", buffering=0)
     except OSError as err:
@@ -100,6 +121,9 @@ def hash_file(path: str, algorithms: Sequence[str], res: ResolveResult):
             return None
         if not stat.S_ISREG(before.st_mode):
             res.warn("not a regular file at open time, not hashing")
+            return None
+        if not _same_file(facts, before):
+            res.warn("file changed before hashing, hash omitted")
             return None
         try:
             result = hashing.compute(handle, algorithms)
@@ -151,7 +175,7 @@ def finish(res: ResolveResult, target: str, facts: Facts, opts: ResolveOptions) 
     if skip:
         res.info("%s: no hash" % skip)
     else:
-        hashed = hash_file(target, opts.hash, res)
+        hashed = hash_file(target, opts.hash, facts, res)
     if hashed is not None:
         sums, size = hashed
         dat = dat.with_filter("is.hash", sums, "read").with_filter("is.size", size, "stat")

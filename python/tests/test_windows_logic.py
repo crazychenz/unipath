@@ -71,7 +71,7 @@ class WindowsLogicTest(unittest.TestCase):
 
     def test_unc_and_optical(self):
         self.assertEqual(
-            build(VolumeInfo("\\\\?\\UNC\\host\\share\\a\\b.txt"))[1], "smb://host/share/a/b.txt"
+            build(VolumeInfo("\\\\?\\UNC\\Host\\share\\a\\b.txt"))[1], "smb://host/share/a/b.txt"
         )
         res, text = build(VolumeInfo("\\\\?\\D:\\x", "D:\\", "CDFS", "BACKUP", windows.DRIVE_CDROM))
         self.assertEqual(text, "dev+dvdrom:/?hint.volume_id=BACKUP#ns+iso9660:/x")
@@ -83,11 +83,12 @@ class WindowsLogicTest(unittest.TestCase):
             VolumeInfo("\\\\?\\C:\\x", "C:\\", "NTFS", drive_type=3, disk=None, disk_error="denied")
         )
         self.assertTrue(res.partial)
-        res, _ = build(
+        res, text = build(
             VolumeInfo("\\\\?\\C:\\x", "C:\\", "NTFS", drive_type=3, disk=DiskInfo(bus_type=0x11, extents=2))
         )
         self.assertTrue(res.partial)
-        res, _ = build(
+        self.assertEqual(text, "dev+nvme:/#dev+unknown:/#ns+ntfs:/x")
+        res, text = build(
             VolumeInfo(
                 "\\\\?\\C:\\x",
                 "C:\\",
@@ -97,6 +98,7 @@ class WindowsLogicTest(unittest.TestCase):
             )
         )
         self.assertTrue(res.partial)
+        self.assertEqual(text, "dev+nvme:/#dev+unknown:/#ns+ntfs:/x")
 
 
 if __name__ == "__main__":

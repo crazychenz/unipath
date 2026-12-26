@@ -1,7 +1,7 @@
 import os
 import unittest
 
-from tests.fixtures import FakeSystem, TempDirCase, gpt_disk, guid
+from tests.fixtures import FakeSystem, TempDirCase, gpt_disk, guid, mbr_sector
 from thirdparty.unipath import Form, registry
 from thirdparty.unipath.resolve import ResolveError, ResolveOptions
 from thirdparty.unipath.resolve.common import Facts
@@ -165,6 +165,50 @@ class LinuxProberTest(TempDirCase):
         res = self.probe(target)
         self.assertTrue(res.partial)
         self.assertTrue(self.has_warn(res, "spans 2 underlying devices"))
+        self.assertIn("&id.index=2#dev+unknown:/#dev+lvm:/?", self.canon(res))
+        self.assertIn("error", [p.severity for p in res.chain.validate()])
+
+    def test_partition_of_unknown_kind_leaves_a_mark(self):
+        d = self.make_dir()
+        target = self.write_file(d, "a.txt", "hello")
+        self.add_nvme()
+        self.fake.mount(259, 2, "/", d, "ext4", "/dev/nvme0n1p2")  # no udev data, and the disk is unreadable
+        res = self.probe(target)
+        self.assertTrue(res.partial)
+        self.assertIn("S64DNX0T123456#dev+unknown:/#ns+ext4:/a.txt?", self.canon(res))
+        self.assertIn("error", [p.severity for p in res.chain.validate()])
+
+    def test_mbr_read_directly_says_so(self):
+        d = self.make_dir()
+        target = self.write_file(d, "a.txt", "hello")
+        self.add_nvme()
+        self.fake.disks["nvme0n1"] = mbr_sector(0x0A1B2C3D, [(0x83, 1, 9), (0x83, 2048, 4000)])
+        self.fake.mount(259, 2, "/", d, "ext4", "/dev/nvme0n1p2")
+        res = self.probe(target)
+        self.assertFalse(res.partial, res.diags)
+        self.assertEqual(
+            [(f.key, f.value, f.source) for f in res.elements[1].filters],
+            [("id.index", "2", "sysfs"), ("hint.signature", "0a1b2c3d", "mbr")],
+        )
+
+    def test_file_replaced_before_hashing_drops_the_hash(self):
+        from thirdparty.unipath.resolve import common
+        from unittest import mock
+
+        d = self.make_dir()
+        target = self.write_file(d, "a.txt", "hello")
+        old = self.facts(target, "tmpfs")
+        self.fake.mount(0, 50, "/", d, "tmpfs", "tmpfs")
+        real = common.hash_file
+
+        def too_late(path, *rest):
+            os.replace(self.write_file(d, "new.txt", "other"), path)
+            return real(path, *rest)
+
+        with mock.patch.object(common, "hash_file", too_late):
+            res = self.probe(target)
+        self.assertEqual(self.canon(res), "ns+tmpfs:/a.txt?" + old + "#dat:/?is.size=5")
+        self.assertTrue(self.has_warn(res, "file changed before hashing"))
 
     def test_md_array(self):
         d = self.make_dir()
@@ -262,7 +306,7 @@ class LinuxProberTest(TempDirCase):
     def test_network_mounts(self):
         d = self.make_dir()
         target = self.write_file(d, "sub.txt", "hello")
-        self.fake.mount(0, 60, "/", d, "cifs", "//fileserver/share", "rw,username=bob,password=SECRET")
+        self.fake.mount(0, 60, "/", d, "cifs", "//FileServer/share", "rw,username=bob,password=SECRET")
         res = self.probe(target)
         got = self.canon(res)
         self.assertTrue(got.startswith("smb://fileserver/share/sub.txt?cred.user=bob&is."), got)
@@ -270,7 +314,7 @@ class LinuxProberTest(TempDirCase):
         self.assertFalse(res.partial)
 
         self.fake.mounts.clear()
-        self.fake.mount(0, 61, "/", d, "nfs4", "nas.example.com:/export/data")
+        self.fake.mount(0, 61, "/", d, "nfs4", "NAS.example.com:/export/data")
         res = self.probe(target)
         self.assertTrue(self.canon(res).startswith("nfs://nas.example.com/export/data/sub.txt?is."))
         self.assertFalse(res.partial)

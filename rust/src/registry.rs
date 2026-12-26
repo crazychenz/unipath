@@ -33,6 +33,11 @@ impl Driver {
         self
     }
 
+    pub fn filter(mut self, key: &str, default: &str) -> Self {
+        self.defaults.push((key.into(), default.into()));
+        self
+    }
+
     pub fn reference(mut self, key: &str) -> Self {
         self.references.push(key.into());
         self
@@ -85,6 +90,13 @@ impl Registry {
         ] {
             r.register(Driver::new(Ns, n));
         }
+        // Stands for a step that the program that made the chain could not name (README section 2).
+        r.register(Driver::new(Dev, "unknown"));
+        // An archive may have a name twice: the last one is the default, as with a plain GNU tar extract.
+        for n in ["zip", "tar"] {
+            r.register(Driver::new(Ns, n).filter("id.occurrence", "last"));
+        }
+        r.register(Driver::new(Dat, "gzip"));
         // pparse selectors (PPARSE-DRAFT.md): byte ranges, parse-tree nodes, named format parts.
         r.register(Driver::new(Dat, "slice"));
         r.register(Driver::new(Ns, "pparse"));
@@ -125,5 +137,23 @@ impl Rules for Registry {
 
     fn filter_default(&self, type_: ElementType, driver: &str, key: &[u8]) -> Option<&str> {
         self.lookup(type_, driver)?.default(key)
+    }
+}
+
+impl crate::Chain {
+    /// Write every defaulted selecting filter that isn't there (README section 4), sorted into the others.
+    pub fn canonicalize(&self, registry: &Registry) -> Self {
+        let mut out = self.clone();
+        for item in &mut out.0 {
+            let crate::Item::Element(e) = item else { continue };
+            let Some(driver) = registry.lookup(e.type_, &e.driver) else { continue };
+            for (key, value) in driver.defaults.iter().filter(|(k, _)| k.starts_with("id.")) {
+                if !e.filters.iter().any(|f| f.key() == key.as_bytes()) {
+                    e.filters.extend(crate::Filter::new(key.as_bytes(), value.as_bytes()));
+                }
+            }
+            e.filters.sort_by(|a, b| (a.key(), &a.value).cmp(&(b.key(), &b.value)));
+        }
+        out
     }
 }

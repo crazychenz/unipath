@@ -54,12 +54,13 @@ At the top level, `-V`/`--version` prints the version.
 
 Facts that cannot be established are omitted, never guessed, and reported on stderr (or in the JSON `diagnostics`).
 Examples: a partition GUID when neither udev data nor read access to the disk is available (the chain keeps `id.index`),
-a hash when the file cannot be opened or changed while it was read.
+a hash when the file cannot be opened or was replaced or changed before it was read to the end.
 
 Exit status: `0` every chain complete; `2` some chain is **partial**; `1` usage error, unreadable path, or a warning under `--strict`.
 
-A chain is partial when it does not start at a root, so it is not a valid unipath. This happens for mounts with no block device
-behind them (tmpfs, proc, overlay, FUSE), unknown device-mapper targets, or a volume that spans several devices.
+A chain is partial when steps are missing, so it is not a valid unipath. Its start is missing for mounts with no block device
+behind them (tmpfs, proc, overlay, FUSE). `dev+unknown:/` stands for a step missing in the middle: a partition of an unknown kind,
+an unknown device-mapper target, or a volume that spans several devices.
 The tool still prints the longest chain it can establish, for example `ns+tmpfs:/file?...`.
 
 Network mounts become native schemes: cifs/smb3 to `smb://host/share/path` (with `cred.user` if the mount names one, never a password) and nfs to `nfs://host/export/path`.

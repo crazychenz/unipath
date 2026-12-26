@@ -70,23 +70,16 @@ The first two are the same file under two names. Most programs for Linux need a 
 
 That's the reason why there's a Go version. You can copy this one file to a computer that has nothing, and it runs.
 
-**Two tests fail in the box.** The box contains the folder `golang`, and nothing else from the repository. Two tests read the examples that all three versions share, and those are outside:
+**What the box sees.** The box contains this repository and nothing else from your computer. The whole repository has to be in there, not just the folder `golang`, because some tests read the examples in `testdata` that all three versions share. A release runs the same script, and stops when a test fails.
 
-```text
---- FAIL: TestSharedCorpus (0.00s)
-    corpus_test.go:45: open ../../../testdata/corpus.json: no such file or directory
-```
+The script `scripts/dgo` starts the box. It takes docker, or podman if docker can't be used. A few variables change what it does:
 
-Your change didn't do that. Until the script is fixed, hand the whole repository to the container. From its top folder:
-
-```text
-docker run --rm --user "$(id -u):$(id -g)" \
-    -v "$PWD:/src" -w /src/golang \
-    -e HOME=/tmp -e CGO_ENABLED=0 -e GOFLAGS=-buildvcs=false \
-    golang:1.26-bookworm go test ./...
-```
-
-Then every test passes. This matters more than it seems, because a release runs the same script and stops when a test fails.
+| Variable | What it sets |
+| --- | --- |
+| `CONTAINER` | `docker` or `podman` |
+| `GO_IMAGE` | another image with Go |
+| `GOCACHE_DIR` | where the two modules from others are kept, so that they're downloaded once |
+| `DGO_ARGS` | more for the container, such as `--network=none` |
 
 ## Rust: a part for other programs
 
@@ -132,7 +125,7 @@ The version is written down in two places, for Go in `golang/cmd/unipath/VERSION
 
 ```console
 $ $UNIPATH/.github/scripts/check-version.sh v0.1.1
-version ok: v0.1.1 (go 0.1.1, python 0.1.1)
+version ok: v0.1.1 (go 0.1.1, python 0.1.1, rust 0.1.1)
 $ $UNIPATH/.github/scripts/check-version.sh v0.1.2; echo "exit $?"
 ::error::branch v0.1.2 does not match golang/cmd/unipath/VERSION (expected v0.1.1)
 exit 1

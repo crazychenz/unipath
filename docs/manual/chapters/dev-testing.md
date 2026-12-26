@@ -32,9 +32,9 @@ It's a model, of course, and it only knows what somebody put in. The first real 
 Go and Python both have `unipath resolve`, and both can be pointed at the same made-up computer. Then you don't need to know the right answer:
 
 ```console
-$ unipath resolve --sysroot pc */*.txt > python.txt 2>/dev/null; echo "exit $?"
+$ unipath resolve --sysroot pc {home,image,scratch,stick,team}/*.txt > python.txt 2>/dev/null; echo "exit $?"
 exit 2
-$ unipath-go resolve --sysroot pc */*.txt > go.txt 2>/dev/null; echo "exit $?"
+$ unipath-go resolve --sysroot pc {home,image,scratch,stick,team}/*.txt > go.txt 2>/dev/null; echo "exit $?"
 exit 2
 $ cmp python.txt go.txt && wc -l < go.txt
 6
@@ -61,7 +61,7 @@ Is the collection any good? A collection of examples can be tested too. This scr
 
 ```console
 $ python3 mistakes.py
-as it is:                   0 of 421
+as it is:                   0 of 424
 ' stays as it is:          19
 keys aren't sorted:       200
 ~ is forgotten:            59

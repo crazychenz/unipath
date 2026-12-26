@@ -48,6 +48,25 @@ func TestFinishZeroByteAndDirectory(t *testing.T) {
 	}
 }
 
+func TestFinishFileReplacedBeforeHashing(t *testing.T) {
+	dir := t.TempDir()
+	p, other := filepath.Join(dir, "f"), filepath.Join(dir, "g")
+	os.WriteFile(p, []byte("hello"), 0o644)
+	os.WriteFile(other, []byte("other"), 0o644)
+	fi, err := os.Stat(p)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := os.Rename(other, p); err != nil {
+		t.Fatal(err)
+	}
+	res := &Result{Elements: grammar.Chain{{Type: "ns", Driver: "ext4", Name: "x"}}}
+	Finish(res, p, FromFileInfo(fi), Options{Hash: []string{"sha256"}})
+	if got := render(res); !strings.HasSuffix(got, "#dat:/?is.size=5") || len(res.Diags) != 1 {
+		t.Errorf("%s %v", got, res.Diags)
+	}
+}
+
 func TestFinishUnreadableKeepsSize(t *testing.T) {
 	if os.Geteuid() == 0 {
 		t.Skip("root can read anything")

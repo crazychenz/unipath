@@ -158,7 +158,7 @@ func runResolve(args []string, stdout, stderr io.Writer, mk func(probe.Options) 
 			}
 		}
 		if res.Partial {
-			fmt.Fprintf(stderr, "unipath: %s: partial: the chain below does not start at a root\n", p)
+			fmt.Fprintf(stderr, "unipath: %s: partial: the chain below has steps missing\n", p)
 		}
 		if *lines {
 			for i := range res.Elements {

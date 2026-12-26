@@ -43,17 +43,17 @@ class RegistryPluginTest(unittest.TestCase):
     def test_register_driver_makes_brief_form_and_validation_work(self):
         from thirdparty.unipath import parse_chain
 
-        registry.register_driver(registry.Driver("ns", "zip", input_types=("dat",)))
+        registry.register_driver(registry.Driver("ns", "rar", input_types=("dat",)))
         try:
-            chain = parse_chain("nvme:#ext4:/a.zip#zip:/b.txt")
-            self.assertEqual(chain[2].driver, "zip")
-            self.assertEqual(chain.render(), "dev+nvme:/#ns+ext4:/a.zip#ns+zip:/b.txt")
+            chain = parse_chain("nvme:#ext4:/a.rar#rar:/b.txt")
+            self.assertEqual(chain[2].driver, "rar")
+            self.assertEqual(chain.render(), "dev+nvme:/#ns+ext4:/a.rar#ns+rar:/b.txt")
             self.assertEqual([p for p in chain.validate() if p.severity == "error"], [])
         finally:
-            registry._drivers.pop(("ns", "zip"))
+            registry._drivers.pop(("ns", "rar"))
 
     def test_entry_point_group_is_loaded(self):
-        extra = registry.Driver("dat", "gzip", input_types=("dat",))
+        extra = registry.Driver("dat", "brotli", input_types=("dat",))
 
         class FakeEntryPoint:
             def load(self):
@@ -67,21 +67,21 @@ class RegistryPluginTest(unittest.TestCase):
             registry.importlib.metadata, "entry_points", lambda: FakeEntryPoints([FakeEntryPoint()])
         ):
             with mock.patch.object(registry, "_plugins_loaded", False):
-                self.assertIs(registry.lookup("dat", "gzip"), extra)
-        registry._drivers.pop(("dat", "gzip"), None)
+                self.assertIs(registry.lookup("dat", "brotli"), extra)
+        registry._drivers.pop(("dat", "brotli"), None)
 
     def test_canonicalize_writes_defaults(self):
         registry.register_driver(
-            registry.Driver("ns", "zip", input_types=("dat",), defaults=(("id.occurrence", "last"),))
+            registry.Driver("ns", "rar", input_types=("dat",), defaults=(("id.occurrence", "last"),))
         )
         try:
-            chain = Chain.of(dev("nvme"), ns("zip", "/b.txt"))
-            self.assertEqual(chain.canonicalize()[1].render(), "ns+zip:/b.txt?id.occurrence=last")
+            chain = Chain.of(dev("nvme"), ns("rar", "/b.txt"))
+            self.assertEqual(chain.canonicalize()[1].render(), "ns+rar:/b.txt?id.occurrence=last")
             self.assertEqual(chain.canonicalize().render(), chain.canonicalize().canonicalize().render())
             brief = chain.canonicalize().render(Form.BRIEF)
-            self.assertEqual(brief, "nvme:#zip:/b.txt")  # the default is dropped again in brief form
+            self.assertEqual(brief, "nvme:#rar:/b.txt")  # the default is dropped again in brief form
         finally:
-            registry._drivers.pop(("ns", "zip"))
+            registry._drivers.pop(("ns", "rar"))
 
 
 if __name__ == "__main__":

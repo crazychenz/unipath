@@ -261,8 +261,43 @@ func TestLVMSpanningTwoDevicesIsPartial(t *testing.T) {
 	f.file("sys/devices/virtual/block/dm-0/slaves/nvme0n1p3/dev", "259:3\n")
 	f.mount(253, 0, "/", dir, "ext4", "/dev/mapper/vg-lv", "rw")
 	res := probeFile(t, f, opts(), target)
-	if !res.Partial || !hasWarn(res, "spans 2 underlying devices") {
+	if !res.Partial || !hasWarn(res, "spans 2 underlying devices") || !strings.Contains(canon(res), "&id.index=2#dev+unknown:/#dev+lvm:/?") {
 		t.Errorf("partial=%v diags=%+v", res.Partial, res.Diags)
+	}
+}
+
+func TestPartitionOfUnknownKindLeavesAMark(t *testing.T) {
+	dir := t.TempDir()
+	target, _ := writeFile(t, dir, "a.txt", "hello")
+	f := newFake()
+	addNVMe(f)
+	f.mount(259, 2, "/", dir, "ext4", "/dev/nvme0n1p2", "rw") // no udev data, and the disk is unreadable
+	res := probeFile(t, f, opts(), target)
+	if !res.Partial || !strings.Contains(canon(res), "S64DNX0T123456#dev+unknown:/#ns+ext4:/a.txt?") {
+		t.Errorf("%v %s", res.Partial, canon(res))
+	}
+}
+
+func TestMBRReadDirectlySaysSo(t *testing.T) {
+	dir := t.TempDir()
+	target, _ := writeFile(t, dir, "a.txt", "hello")
+	f := newFake()
+	addNVMe(f)
+	sec := make([]byte, 512)
+	copy(sec[440:], []byte{0x3d, 0x2c, 0x1b, 0x0a})
+	sec[446+16+4] = 0x83
+	copy(sec[446+16+8:], []byte{0, 8, 0, 0, 0xa0, 0x0f, 0, 0})
+	sec[510], sec[511] = 0x55, 0xaa
+	f.disks["nvme0n1"] = sec
+	f.mount(259, 2, "/", dir, "ext4", "/dev/nvme0n1p2", "rw")
+	res := probeFile(t, f, opts(), target)
+	if !strings.Contains(canon(res), "#dev+mbr:/?hint.signature=0a1b2c3d&id.index=2#ns+ext4") || res.Partial {
+		t.Fatalf("%v %s", res.Diags, canon(res))
+	}
+	for _, x := range res.Elements[1].Filters {
+		if x.Key == "hint.signature" && x.Src != "mbr" {
+			t.Errorf("source %q", x.Src)
+		}
 	}
 }
 
@@ -340,7 +375,7 @@ func TestNetworkMounts(t *testing.T) {
 	dir := t.TempDir()
 	target, _ := writeFile(t, dir, "sub.txt", "hello")
 	f := newFake()
-	f.mount(0, 60, "/", dir, "cifs", "//fileserver/share", "rw,username=bob,password=SECRET")
+	f.mount(0, 60, "/", dir, "cifs", "//FileServer/share", "rw,username=bob,password=SECRET")
 	res := probeFile(t, f, opts(), target)
 	got := canon(res)
 	if !strings.HasPrefix(got, "smb://fileserver/share/sub.txt?cred.user=bob&is.") || strings.Contains(got, "SECRET") || res.Partial {

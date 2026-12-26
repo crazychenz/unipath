@@ -91,15 +91,15 @@ The grammar is a draft, and the programs are behind it. This is the state of ver
 | `unipath resolve`, from a file to its unipath | works on Linux; written for Windows, but never run there |
 | checking a chain (what follows what) | works, in Python |
 | byte ranges, steps into model files | a draft that all three programs know; pparse follows them |
-| steps for ZIP, tar, gzip | written and read in canonical form; not in the registry, so they can't be shortened or checked |
+| steps for ZIP, tar, gzip | work, brief and checked; other archives and codecs only in canonical form |
 | comparing | rules only |
 | UUIDs, index, anchors that lead somewhere | rules only |
 
-A step into an archive always needs its type for now: `ns+zip:/b.txt`. The brief `zip:/b.txt` is a unipath by the grammar, and the programs refuse it:
+A step into another kind of archive always needs its type: `ns+rar:/b.txt`. The brief `rar:/b.txt` is a unipath by the grammar, and the programs refuse it:
 
 ```console
-$ python3 -c "from thirdparty.unipath import parse_chain; parse_chain('file:/a.zip#zip:/b.txt')" 2>&1 | tail -1
-thirdparty.unipath.parse.ParseError: element 1: unknown scheme 'zip' (write type+driver, or parse with strict=False) (in 'zip:/b.txt')
+$ python3 -c "from thirdparty.unipath import parse_chain; parse_chain('file:/a.rar#rar:/b.txt')" 2>&1 | tail -1
+thirdparty.unipath.parse.ParseError: element 1: unknown scheme 'rar' (write type+driver, or parse with strict=False) (in 'rar:/b.txt')
 ```
 
 ## Summary
@@ -110,6 +110,6 @@ That's enough design for a while. The next chapters are about using it.
 
 ## Try it
 
-1. Is `dev+nvme:/#ns+zip:/a.txt` a chain that makes sense? Go by the arrows in the figure. *(No. A ZIP takes data, and an SSD is a device.)*
+1. Is `dev+nvme:/#dat+gzip:/` a chain that makes sense? Go by the arrows in the figure. *(No. A gzip takes data, and an SSD is a device.)*
 2. A web address may end in `#section`. What happens to that part when the address becomes the first step of a unipath? *(By the grammar it's dropped. It never selected any bytes: a browser doesn't even send it to the server. The programs don't do that for you yet. They take `section` for a step, and refuse it.)*
 3. Somebody proposes a key `id.newest=true`. What's wrong with it?

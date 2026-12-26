@@ -134,7 +134,7 @@ def run(args: List[str], stdout: IO[str], stderr: IO[str], make_prober) -> int:
             if diag.level == "warn" or opts.verbose:
                 stderr.write("unipath: %s: %s: %s\n" % (path, diag.level, diag.msg))
         if res.partial:
-            stderr.write("unipath: %s: partial: the chain below does not start at a root\n" % path)
+            stderr.write("unipath: %s: partial: the chain below has steps missing\n" % path)
         if opts.lines:
             for element in res.elements:
                 stdout.write(element.render(form) + "\n")

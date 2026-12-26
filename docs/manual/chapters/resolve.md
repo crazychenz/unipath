@@ -85,7 +85,7 @@ You still get what there is, but the first step isn't a device. The exit status 
 $ unipath resolve --sysroot pc scratch/notes.txt 2>&1 >/dev/null | sed "s#$PWD#...#"
 unipath: scratch/notes.txt: warn: mount .../scratch (tmpfs, source "tmpfs") is not backed by a block device
 unipath: scratch/notes.txt: warn: file system type "tmpfs" is not in the registry
-unipath: scratch/notes.txt: partial: the chain below does not start at a root
+unipath: scratch/notes.txt: partial: the chain below has steps missing
 ```
 
 There are three statuses. 0 means that everything is there, 2 means that something is missing, and 1 is for errors, such as a file that doesn't exist. In a script, check for them.
@@ -99,10 +99,11 @@ $ mkdir pc/sys/devices/virtual/block/dm-1/slaves/sdb1
 $ echo 8:17 > pc/sys/devices/virtual/block/dm-1/slaves/sdb1/dev
 $ unipath resolve --sysroot pc -bl home/letter.txt; echo "exit $?"
 unipath: home/letter.txt: warn: dm-1 spans 2 underlying devices; the chain follows only the first
-unipath: home/letter.txt: partial: the chain below does not start at a root
+unipath: home/letter.txt: partial: the chain below has steps missing
 nvme:?hint.model=Samsung%20SSD%20980&hint.serial=S64DNX0T123456
 gpt:?id.guid=5e2a9a6c-1f08-4b7d-8c41-0d52aa77f19b&id.index=2
 luks:?id.uuid=01234567-89ab-cdef-0123-456789abcdef
+unknown:
 lvm:?id.name=laptop/home&id.uuid=AbCdEf-GhIj-KlMn-OpQr-StUv-WxYz-012345
 ext4:/letter.txt?is.inode=3447219&is.mtime=1764323998
 dat:?is.hash=sha256:5891b5b522d5df086d0ff0b110fbd9d21bb4fc7163af34d08286a2e846f6be03&is.size=6
@@ -110,9 +111,9 @@ exit 2
 $ rm -r pc/sys/devices/virtual/block/dm-1/slaves/sdb1
 ```
 
-Look closely at this one. The lines look complete. They begin at an SSD and end at the letter, and the sentence "does not start at a root" isn't quite true. But with this SSD alone you couldn't read the letter. The only signs of it are the warning and the exit status. If you store the line, store the status with it.
+Look closely at this one. It begins at an SSD and ends at the letter, but with this SSD alone you couldn't read the letter. The line `unknown:` says so. It stands where there's something that a chain can't express, here the place where two disks come together. What exactly it is, only the warning tells you.
 
-> **Rule.** Keep the exit status and the warnings with the unipath. A chain can't say of itself that something is missing.
+> **Rule.** Keep the exit status and the warnings with the unipath. A chain can say that something is missing, but not what or why.
 
 ## Servers
 
@@ -120,7 +121,7 @@ The folder `team` is on a file server. The address of such a file is the server'
 
 ```console
 $ unipath resolve --sysroot pc -bl team/plan.txt
-smb://Server/Projects/plan.txt?cred.user=ana&is.inode=3447237&is.mtime=1764323998
+smb://server/Projects/plan.txt?cred.user=ana&is.inode=3447237&is.mtime=1764323998
 dat:?is.hash=sha256:f4b2ca0775bc35407aa126a8d6f50074dd62c9b1ada6b7a1536e20317ed5937a&is.size=19
 ```
 

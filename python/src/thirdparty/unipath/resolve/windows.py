@@ -11,7 +11,7 @@ from typing import Optional, Tuple
 from thirdparty.unipath import registry
 from thirdparty.unipath.model import Element, ElementType
 from thirdparty.unipath.partition import gpt
-from thirdparty.unipath.resolve.common import ResolveResult
+from thirdparty.unipath.resolve.common import ResolveResult, with_gap
 
 # Win32 constants the logic needs.
 DRIVE_REMOTE = 4
@@ -105,7 +105,7 @@ def build(res: ResolveResult, volume: VolumeInfo) -> None:
     if unc is not None:
         host, share, rest = unc
         name = share + ("/" + rest.replace("\\", "/") if rest else "")
-        res.elements.append(Element(ElementType.NS, "smb", native=True, authority=host, name=name))
+        res.elements.append(Element(ElementType.NS, "smb", native=True, authority=host.lower(), name=name))
         return
 
     driver, known = registry.ns_for_windows_fs(volume.fs_name)
@@ -143,8 +143,13 @@ def _append_disk(res: ResolveResult, disk: DiskInfo) -> None:
     if disk.extents > 1:
         res.warn("volume spans %d disk extents; the chain follows only the first" % disk.extents)
         res.partial = True
-    if not disk.has_partition:
-        return  # file system directly on the disk
+    if disk.has_partition:  # else the file system is directly on the disk
+        _append_partition(res, disk)
+    if disk.extents > 1:
+        res.elements = with_gap(res.elements)
+
+
+def _append_partition(res: ResolveResult, disk: DiskInfo) -> None:
     if disk.partition_style == STYLE_GPT:
         element = Element(ElementType.DEV, "gpt")
         element = element.with_filter("id.guid", gpt.guid_string(disk.gpt_id), "ioctl")
@@ -155,3 +160,4 @@ def _append_disk(res: ResolveResult, disk: DiskInfo) -> None:
     else:
         res.warn("partition style %d is not supported" % disk.partition_style)
         res.partial = True
+        res.elements = with_gap(res.elements)

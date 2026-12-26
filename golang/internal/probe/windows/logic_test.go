@@ -1,6 +1,7 @@
 package windows
 
 import (
+	"strings"
 	"testing"
 
 	"unipath/internal/grammar"
@@ -74,7 +75,7 @@ func TestBuildMBRAndFAT(t *testing.T) {
 
 func TestBuildUNCAndFailures(t *testing.T) {
 	res := &probe.Result{}
-	Build(res, VolumeInfo{FinalPath: `\\?\UNC\fileserver\share\dir\a.txt`, DriveType: driveRemote})
+	Build(res, VolumeInfo{FinalPath: `\\?\UNC\FileServer\share\dir\a.txt`, DriveType: driveRemote})
 	if got := render(res); got != "smb://fileserver/share/dir/a.txt" || res.Partial {
 		t.Errorf("got %s", got)
 	}
@@ -91,8 +92,8 @@ func TestBuildUNCAndFailures(t *testing.T) {
 	res = &probe.Result{}
 	Build(res, VolumeInfo{FinalPath: `\\?\C:\x`, MountPoint: `C:\`, FSName: "NTFS",
 		Disk: &DiskInfo{BusType: 0x11, PartitionStyle: 1, HasPartition: true, Extents: 2}})
-	if !res.Partial {
-		t.Error("multi-extent volume must be partial")
+	if got := render(res); !res.Partial || !strings.HasSuffix(got, "&id.index=0#dev+unknown:/#ns+ntfs:/x") {
+		t.Errorf("multi-extent volume must be partial: %s", got)
 	}
 }
 

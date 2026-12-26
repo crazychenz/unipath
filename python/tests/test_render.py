@@ -73,8 +73,11 @@ class RenderTest(unittest.TestCase):
 
     def test_unregistered_driver_keeps_type_in_brief(self):
         self.assertEqual(
-            ns("zip", "/b.txt", id_occurrence="last").render(Form.BRIEF), "ns+zip:/b.txt?id.occurrence=last"
+            ns("rar", "/b.txt", id_occurrence="last").render(Form.BRIEF), "ns+rar:/b.txt?id.occurrence=last"
         )
+        # The registry knows zip and its default, so brief form drops both.
+        self.assertEqual(ns("zip", "/b.txt", id_occurrence="last").render(Form.BRIEF), "zip:/b.txt")
+        self.assertEqual(ns("zip", "/b.txt", id_occurrence="1").render(Form.BRIEF), "zip:/b.txt?id.occurrence=1")
 
     def test_filters_sorted_by_key_then_value(self):
         element = Element(
@@ -117,6 +120,12 @@ class RenderTest(unittest.TestCase):
     def test_identity_fields_use_only_the_primary_key(self):
         e = dev("gpt", id_guid="g", id_index=2)
         self.assertEqual(e.identity_fields()[-1], (("id.guid", "g"),))
+
+    def test_identity_without_the_primary_key_is_an_error(self):
+        for element in (dev("gpt", id_index=1), dev("lvm", id_name="vg/lv"), dev("unknown")):
+            with self.assertRaises(ValueError):
+                element.identity_fields()
+        self.assertEqual(dev("mbr", id_index=1).identity_fields()[-1], (("id.index", "1"),))
 
 
 if __name__ == "__main__":

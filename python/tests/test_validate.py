@@ -54,12 +54,34 @@ class ValidateTest(unittest.TestCase):
         from thirdparty.unipath import Element, ElementType
 
         self.assertTrue(errors(Chain.of(dev("nvme"), Element(ElementType.NS, "gpt", name="a"))))
-        infos = Chain.of(dev("nvme"), ns("zip", "/a")).validate()
+        infos = Chain.of(dev("nvme"), ns("rar", "/a")).validate()
         self.assertEqual([p.severity for p in infos], ["info"])
 
     def test_require_valid_raises(self):
         with self.assertRaises(ValueError):
             Chain.of(dat()).require_valid()
+
+
+class UnknownStepTest(unittest.TestCase):
+    def test_a_chain_with_an_unknown_step_is_never_valid(self):
+        from thirdparty.unipath import parse_chain
+
+        chain = parse_chain("nvme:#unknown:#ext4:/a.txt")
+        self.assertEqual(chain.render(), "dev+nvme:/#dev+unknown:/#ns+ext4:/a.txt")
+        problems = [(p.index, p.severity) for p in chain.validate()]
+        self.assertEqual(problems, [(1, "error")])
+
+    def test_archives_are_checked(self):
+        from thirdparty.unipath import Form, parse_chain
+
+        good = parse_chain("file:/a.tgz#gzip:#tar:/b.zip#zip:/c.txt")
+        self.assertEqual(good.validate(), [])
+        self.assertEqual(
+            good.canonicalize().render(),
+            "file:/a.tgz#dat+gzip:/#ns+tar:/b.zip?id.occurrence=last#ns+zip:/c.txt?id.occurrence=last",
+        )
+        self.assertEqual(good.canonicalize().render(Form.BRIEF), good.render(Form.BRIEF))
+        self.assertEqual([p.index for p in parse_chain("nvme:#gzip:").validate()], [1])
 
 
 if __name__ == "__main__":

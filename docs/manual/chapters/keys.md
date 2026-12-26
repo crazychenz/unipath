@@ -26,6 +26,14 @@ The first kind belongs to the address. Without `id.index=2`, you wouldn't know w
 
 *Isn't a serial number the best identification there is?* You'd think so. But a serial number is only what a device says about itself, and plenty of cheap USB sticks all say the same. The label of a disk is copied with the disk, if you clone it. So these are hints. They can support a claim, and never settle it.
 
+A program that searches a disk for lost files has the same problem with its own findings. It may have found a ZIP archive because the record at its end added up, or only because two letters looked right. So it can say how it knows:
+
+```text
+file:///disk.img#dat+slice:/?length=348&offset=1000#ns+zip:/?hint.by=end-record,directory
+```
+
+`hint.by` names the evidence. If the end was only claimed by a header, there's a `hint.end=claimed` too. The version of the format is another matter. `is.variant=protocol-4` on a pickle can be read off the bytes by anybody, so it's a fact and gets an `is.`. The README of unipath lists these keys.
+
 The checksum in `is.hash` is different again. It settles very well whether two contents are equal, and says nothing about which copy you're holding. The three letters of the first chapter all have the same one.
 
 ## Comparing

@@ -53,7 +53,7 @@ func (c *stackCtx) devChain(major, minor, level int) (grammar.Chain, bool) {
 		parent, okParent := c.devChain(pmaj, pmin, level+1)
 		el, okEl := c.partElement(sys, name, parentSys, parentName, udev)
 		if !okEl {
-			return parent, false
+			return probe.WithGap(parent), false
 		}
 		return append(parent, el), okParent
 	}
@@ -172,7 +172,7 @@ func (c *stackCtx) below(sys, name string, level int) (grammar.Chain, bool) {
 	chain, ok := c.devChain(sl[0][0], sl[0][1], level+1)
 	if len(sl) > 1 {
 		c.warn("%s spans %d underlying devices; the chain follows only the first", name, len(sl))
-		ok = false
+		chain, ok = probe.WithGap(chain), false
 	}
 	return chain, ok
 }
@@ -197,14 +197,14 @@ func (c *stackCtx) dmChain(sys, name string, level int) (grammar.Chain, bool) {
 			el.AddFilter("id.uuid", u, "dm")
 		} else {
 			c.warn("cannot read the LUKS uuid of %s from %q", name, uuid)
-			return below, false
+			return probe.WithGap(below), false
 		}
 	case strings.HasPrefix(uuid, "LVM-"):
 		rest := strings.TrimPrefix(uuid, "LVM-")
 		el = grammar.Element{Type: "dev", Driver: "lvm"}
 		if len(rest) < 64 {
 			c.warn("cannot read the LVM uuid of %s from %q", name, uuid)
-			return below, false
+			return probe.WithGap(below), false
 		}
 		lv, _ := formatLVMUUID(rest[32:64])
 		el.AddFilter("id.uuid", lv, "dm")
@@ -213,7 +213,7 @@ func (c *stackCtx) dmChain(sys, name string, level int) (grammar.Chain, bool) {
 		}
 	default:
 		c.warn("device-mapper target of %s (uuid %q) is not LUKS or LVM", name, uuid)
-		return below, false
+		return probe.WithGap(below), false
 	}
 	return append(below, el), ok
 }
@@ -225,7 +225,7 @@ func (c *stackCtx) mdChain(sys, name string, udev map[string]string, level int) 
 		el.AddFilter("id.uuid", u, "udev")
 	} else {
 		c.warn("no array uuid for %s (no udev data)", name)
-		return below, false
+		return probe.WithGap(below), false
 	}
 	return append(below, el), ok
 }
@@ -319,6 +319,9 @@ func (c *stackCtx) partElement(partSys, partName, parentSys, parentName string, 
 			c.warn("cannot read the partition table of %s for the missing identifiers: %v", parentName, err)
 		} else {
 			ti, guidSrc = t, "gpt"
+			if t.scheme != "gpt" {
+				guidSrc = "mbr"
+			}
 		}
 	}
 	switch ti.scheme {

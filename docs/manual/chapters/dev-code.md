@@ -83,10 +83,9 @@ The three tables are three files, and nothing keeps them in step automatically. 
 
 A few places where a visitor may stumble:
 
-- **The registry knows few archives.** `ns+zip`, `ns+tar` and `dat+gzip` are read and written, but nobody checks where they stand, and the brief form can't leave out the type. All default keys in the grammar's examples depend on such drivers. So at present, `canonicalize()` has nothing to add for any built-in driver.
-- **`identity_fields` is the beginning of the UUIDs**, and nothing uses it yet. If it only finds a key that isn't the reliable one, it leaves it out without a word. Partition 1 and partition 2 of a disk then have equal fields, if the partition IDs aren't known. The grammar says that there should be no answer in this case. Fix this before you build something on it.
-- **The word "partial"** is printed with the reason "does not start at a root". That's one reason of several. A chain can also have a hole in the middle.
-- **`scripts/dgo` shows the container only the folder `golang`.** The tests with the shared examples need `testdata` beside it, and fail there. With the whole repository in the container, they pass.
+- **The registry knows few archives.** `ns+zip`, `ns+tar` and `dat+gzip` are in it, and nothing else of that kind. pparse reads many more, such as 7z and zstd. Their steps are read and written, but nobody checks where they stand, and the brief form can't leave out the type.
+- **`identity_fields` is the beginning of the UUIDs**, and nothing uses it yet. It raises an error if it only finds a key that isn't the reliable one. A partition with a number and no ID has no identity, because the number may belong to another partition tomorrow.
+- **`dev+unknown` isn't a driver**, though it's in the registry like one. It marks a hole in a chain, so that the brief form can be read and `validate` can refuse it.
 
 > **Rule.** When programs disagree, ask the text that all of them are written from. If it has no answer, that's what has to be fixed first.
 

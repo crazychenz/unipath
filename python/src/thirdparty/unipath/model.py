@@ -101,10 +101,15 @@ class Element:
     def identity_fields(self) -> tuple:
         """What README section 4 puts in the identity string: the driver, the normalized
         locator, and the selecting id. filters. For an alternate-key family only the
-        primary key is kept. (UUID derivation itself is not implemented.)"""
+        primary key is kept. Raises ValueError if there is no identity yet: for dev+unknown,
+        and if a family is there without its primary key. (UUID derivation itself is not
+        implemented.)"""
         from thirdparty.unipath import registry
 
         driver = registry.lookup(self.type.value, self.driver)
+        if self.type is ElementType.DEV and self.driver == registry.UNKNOWN:
+            raise ValueError("dev+unknown has no identity: the step is not known")
+        have = {f.key for f in self.filters}
         selecting = []
         for f in self.filters:
             if not f.key.startswith("id."):
@@ -112,6 +117,11 @@ class Element:
             short = f.key[len("id.") :]
             primary = driver.primary_key(short) if driver else None
             if primary is not None and primary != short:
+                if "id." + primary not in have:
+                    raise ValueError(
+                        "%s+%s has no identity yet: id.%s is not known, only %s"
+                        % (self.type.value, self.driver, primary, f.key)
+                    )
                 continue
             selecting.append((f.key, f.value))
         locator = tuple((p.key, p.value) for p in self.native_keys)

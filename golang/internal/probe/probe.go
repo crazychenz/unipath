@@ -40,7 +40,7 @@ type Result struct {
 	Kind     string // file, dir, other
 	Elements grammar.Chain
 	Diags    []Diag
-	// Partial means the chain does not start at a root, so it is not a valid unipath.
+	// Partial means that steps are missing at the start or, as dev+unknown, in the middle. It is not a valid unipath.
 	Partial bool
 }
 
@@ -84,9 +84,25 @@ func Kind(f Facts) string {
 	return "other"
 }
 
-// hashFile opens path once, takes its attributes from the open handle, hashes
-// it, and returns the digests only if the file did not change underneath us.
-func hashFile(path string, algos []string, res *Result) (sums string, size int64, ok bool) {
+// WithGap returns the chain with dev+unknown at its end, for a step that is there and
+// cannot be named (README section 2). An empty chain stays empty: it shows by itself
+// that its start is missing.
+func WithGap(c grammar.Chain) grammar.Chain {
+	if n := len(c); n == 0 || (c[n-1].Type == "dev" && c[n-1].Driver == registry.Unknown) {
+		return c
+	}
+	return append(c, grammar.Element{Type: "dev", Driver: registry.Unknown})
+}
+
+// sameFile reports whether the open file is the one that want describes.
+func sameFile(want, open Facts) bool {
+	return (!want.HasInode || !open.HasInode || want.Inode == open.Inode) &&
+		want.Size == open.Size && want.MTime.Equal(open.MTime)
+}
+
+// hashFile opens path once, hashes it, and returns the digests only if it is still the
+// file that facts describe and did not change underneath us.
+func hashFile(path string, algos []string, facts Facts, res *Result) (sums string, size int64, ok bool) {
 	f, err := os.Open(path)
 	if err != nil {
 		res.Warn("cannot open for hashing: %v", err)
@@ -100,6 +116,10 @@ func hashFile(path string, algos []string, res *Result) (sums string, size int64
 	}
 	if !before.Mode().IsRegular() {
 		res.Warn("not a regular file at open time, not hashing")
+		return "", 0, false
+	}
+	if !sameFile(facts, FromFileInfo(before)) {
+		res.Warn("file changed before hashing, hash omitted")
 		return "", 0, false
 	}
 	hr, err := hash.Compute(io.Reader(f), algos)
@@ -146,7 +166,7 @@ func Finish(res *Result, target string, f Facts, o Options) {
 	if skip != "" {
 		res.Info("%s: no hash", skip)
 		dat.AddFilter("is.size", strconv.FormatInt(f.Size, 10), "stat")
-	} else if sums, size, ok := hashFile(target, o.Hash, res); ok {
+	} else if sums, size, ok := hashFile(target, o.Hash, f, res); ok {
 		dat.AddFilter("is.hash", sums, "read")
 		dat.AddFilter("is.size", strconv.FormatInt(size, 10), "stat")
 	} else {

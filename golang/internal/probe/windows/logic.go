@@ -120,7 +120,7 @@ func Build(res *probe.Result, v VolumeInfo) {
 		if rest != "" {
 			name += "/" + strings.ReplaceAll(rest, `\`, "/")
 		}
-		res.Elements = append(res.Elements, grammar.Element{Type: "ns", Driver: "smb", Native: true, Authority: host, Name: name})
+		res.Elements = append(res.Elements, grammar.Element{Type: "ns", Driver: "smb", Native: true, Authority: strings.ToLower(host), Name: name})
 		return
 	}
 
@@ -167,9 +167,15 @@ func appendDisk(res *probe.Result, d *DiskInfo) {
 		res.Warn("volume spans %d disk extents; the chain follows only the first", d.Extents)
 		res.Partial = true
 	}
-	if !d.HasPartition {
-		return // file system directly on the disk
+	if d.HasPartition { // else the file system is directly on the disk
+		appendPartition(res, d)
 	}
+	if d.Extents > 1 {
+		res.Elements = probe.WithGap(res.Elements)
+	}
+}
+
+func appendPartition(res *probe.Result, d *DiskInfo) {
 	switch d.PartitionStyle {
 	case styleGPT:
 		el := grammar.Element{Type: "dev", Driver: "gpt"}
@@ -184,5 +190,6 @@ func appendDisk(res *probe.Result, d *DiskInfo) {
 	default:
 		res.Warn("partition style %d is not supported", d.PartitionStyle)
 		res.Partial = true
+		res.Elements = probe.WithGap(res.Elements)
 	}
 }
