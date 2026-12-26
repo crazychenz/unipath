@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd" viewBox="0 0 960 560" font-family="Inter, 'DejaVu Sans', Arial, sans-serif" fill="#1c1c1c">
+  <title>Are these the same?</title>
+  <desc>Compare the addresses first. If they differ, the things are different. If one lacks the key that decides, unknown. If equal, compare the facts: none in common gives same, all equal gives corroborated, one unequal gives conflict.</desc>
+  <sodipodi:namedview pagecolor="#ffffff" bordercolor="#666666" borderopacity="1" inkscape:pageopacity="0" inkscape:pageshadow="2" inkscape:document-units="px"/>
+  <defs>
+    <pattern id="hatch-part" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="9" height="9" fill="#c9ebd2"/>
+      <line x1="0" y1="0" x2="0" y2="9" stroke="#2e7d45" stroke-width="3" stroke-opacity="0.55"/>
+    </pattern>
+    <pattern id="hatch-derived" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="9" height="9" fill="#fde6c8"/>
+      <line x1="0" y1="0" x2="0" y2="9" stroke="#b85c00" stroke-width="3" stroke-opacity="0.5"/>
+    </pattern>
+    <pattern id="hatch-opaque" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#e6e6e6"/>
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#8a8a8a" stroke-width="2.2" stroke-opacity="0.6"/>
+    </pattern>
+    <pattern id="dots-index" width="10" height="10" patternUnits="userSpaceOnUse">
+      <rect width="10" height="10" fill="#e6ddf6"/>
+      <circle cx="5" cy="5" r="1.4" fill="#5b3e9e" fill-opacity="0.45"/>
+    </pattern>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#5a5a5a"/>
+    </marker>
+    <marker id="arrow-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#1c1c1c"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/>
+    </marker>
+  </defs>
+  <g id="layer-background" inkscape:groupmode="layer" inkscape:label="background">
+    <rect x="0.0" y="0.0" width="960.0" height="560.0" rx="0" fill="#ffffff" stroke="none" stroke-width="0"/>
+  </g>
+  <g id="layer-bytes" inkscape:groupmode="layer" inkscape:label="bytes">
+    <rect x="300.0" y="100.0" width="360.0" height="84.0" rx="8" fill="#eceff3" stroke="#3d4856" stroke-width="2"/>
+    <rect x="40.0" y="108.0" width="192.0" height="68.0" rx="8" fill="#f3f3f3" stroke="#8a8a8a" stroke-width="2" stroke-dasharray="6 4"/>
+    <rect x="728.0" y="108.0" width="192.0" height="68.0" rx="8" fill="#ffffff" stroke="#5a5a5a" stroke-width="2"/>
+    <rect x="300.0" y="260.0" width="360.0" height="84.0" rx="8" fill="#fde6c8" stroke="#b85c00" stroke-width="2"/>
+    <rect x="40.0" y="430.0" width="252.0" height="70.0" rx="8" fill="#ffffff" stroke="#5a5a5a" stroke-width="2"/>
+    <rect x="354.0" y="430.0" width="252.0" height="70.0" rx="8" fill="#c9ebd2" stroke="#2e7d45" stroke-width="2"/>
+    <rect x="668.0" y="430.0" width="252.0" height="70.0" rx="8" fill="#fff0b0" stroke="#a67c00" stroke-width="2"/>
+  </g>
+  <g id="layer-arrows" inkscape:groupmode="layer" inkscape:label="arrows">
+    <line x1="300.0" y1="142.0" x2="236.0" y2="142.0" stroke="#1c1c1c" stroke-width="2.4" marker-end="url(#arrow-ink)"/>
+    <line x1="660.0" y1="142.0" x2="724.0" y2="142.0" stroke="#1c1c1c" stroke-width="2.4" marker-end="url(#arrow-ink)"/>
+    <line x1="480.0" y1="186.0" x2="480.0" y2="256.0" stroke="#1c1c1c" stroke-width="2.4" marker-end="url(#arrow-ink)"/>
+    <line x1="340.0" y1="346.0" x2="166.0" y2="426.0" stroke="#1c1c1c" stroke-width="2.4" marker-end="url(#arrow-ink)"/>
+    <line x1="480.0" y1="346.0" x2="480.0" y2="426.0" stroke="#1c1c1c" stroke-width="2.4" marker-end="url(#arrow-ink)"/>
+    <line x1="620.0" y1="346.0" x2="794.0" y2="426.0" stroke="#1c1c1c" stroke-width="2.4" marker-end="url(#arrow-ink)"/>
+  </g>
+  <g id="layer-labels" inkscape:groupmode="layer" inkscape:label="labels">
+    <text x="40.0" y="46.0" font-size="24" font-weight="bold" fill="#1c1c1c" text-anchor="start">Are these the same?</text>
+    <text x="40.0" y="74.0" font-size="16" font-weight="normal" fill="#5a5a5a" text-anchor="start">Two questions, in this order.</text>
+    <text x="480.0" y="136.0" font-size="16" font-weight="bold" fill="#1c1c1c" text-anchor="middle">1. Are the addresses equal?</text>
+    <text x="480.0" y="159.0" font-size="14" font-weight="normal" fill="#5a5a5a" text-anchor="middle">drivers, paths, native keys, id. keys</text>
+    <text x="268.0" y="132.0" font-size="14" font-weight="normal" fill="#5a5a5a" text-anchor="middle">no</text>
+    <text x="136.0" y="134.0" font-size="16" font-weight="bold" fill="#1c1c1c" text-anchor="middle">different</text>
+    <text x="136.0" y="157.0" font-size="14" font-weight="normal" fill="#5a5a5a" text-anchor="middle">whatever else agrees</text>
+    <text x="692.0" y="132.0" font-size="14" font-weight="normal" fill="#5a5a5a" text-anchor="middle">?</text>
+    <text x="824.0" y="134.0" font-size="16" font-weight="bold" fill="#1c1c1c" text-anchor="middle">unknown</text>
+    <text x="824.0" y="157.0" font-size="14" font-weight="normal" fill="#5a5a5a" text-anchor="middle">no id. key in common</text>
+    <text x="492.0" y="226.0" font-size="14" font-weight="normal" fill="#5a5a5a" text-anchor="start">yes</text>
+    <text x="480.0" y="296.0" font-size="16" font-weight="bold" fill="#1c1c1c" text-anchor="middle">2. Are the facts equal?</text>
+    <text x="480.0" y="319.0" font-size="14" font-weight="normal" fill="#5a5a5a" text-anchor="middle">is. keys that both have</text>
+    <text x="166.0" y="460.0" font-size="16" font-weight="bold" fill="#1c1c1c" text-anchor="middle">same</text>
+    <text x="166.0" y="483.0" font-size="14" font-weight="normal" fill="#5a5a5a" text-anchor="middle">and nothing to back it</text>
+    <text x="138.0" y="378.0" font-size="14" font-weight="normal" fill="#5a5a5a" text-anchor="start">none in common</text>
+    <text x="480.0" y="460.0" font-size="16" font-weight="bold" fill="#1c1c1c" text-anchor="middle">corroborated</text>
+    <text x="480.0" y="483.0" font-size="14" font-weight="normal" fill="#5a5a5a" text-anchor="middle">the same, unchanged</text>
+    <text x="490.0" y="392.0" font-size="14" font-weight="normal" fill="#5a5a5a" text-anchor="start">all are</text>
+    <text x="794.0" y="460.0" font-size="16" font-weight="bold" fill="#1c1c1c" text-anchor="middle">conflict</text>
+    <text x="794.0" y="483.0" font-size="14" font-weight="normal" fill="#5a5a5a" text-anchor="middle">the same, but changed</text>
+    <text x="738.0" y="392.0" font-size="14" font-weight="normal" fill="#5a5a5a" text-anchor="start">one isn’t</text>
+    <text x="480.0" y="538.0" font-size="16" font-weight="normal" fill="#5a5a5a" text-anchor="middle" font-style="italic">hint. keys and cred. keys are never asked.</text>
+  </g>
+  <g id="layer-callouts" inkscape:groupmode="layer" inkscape:label="callouts">
+  </g>
+</svg>

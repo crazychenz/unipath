@@ -1,0 +1,5 @@
+[toolchain]
+channel = "1.95.0"
+profile = "minimal"
+# WASM plugins build for wasm32v1-none (spec/wasm-profile.md).
+targets = ["wasm32v1-none"]

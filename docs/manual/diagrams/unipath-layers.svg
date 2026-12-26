@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd" viewBox="0 0 960 590" font-family="Inter, 'DejaVu Sans', Arial, sans-serif" fill="#1c1c1c">
+  <title>Where the letter in the image is</title>
+  <desc>Nested boxes from the outside in: SSD, partition 2, encrypted container, logical volume, ext4 file system with the file backup.img, iso9660 file system with the file letter.txt, and its six bytes.</desc>
+  <sodipodi:namedview pagecolor="#ffffff" bordercolor="#666666" borderopacity="1" inkscape:pageopacity="0" inkscape:pageshadow="2" inkscape:document-units="px"/>
+  <defs>
+    <pattern id="hatch-part" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="9" height="9" fill="#c9ebd2"/>
+      <line x1="0" y1="0" x2="0" y2="9" stroke="#2e7d45" stroke-width="3" stroke-opacity="0.55"/>
+    </pattern>
+    <pattern id="hatch-derived" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="9" height="9" fill="#fde6c8"/>
+      <line x1="0" y1="0" x2="0" y2="9" stroke="#b85c00" stroke-width="3" stroke-opacity="0.5"/>
+    </pattern>
+    <pattern id="hatch-opaque" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#e6e6e6"/>
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#8a8a8a" stroke-width="2.2" stroke-opacity="0.6"/>
+    </pattern>
+    <pattern id="dots-index" width="10" height="10" patternUnits="userSpaceOnUse">
+      <rect width="10" height="10" fill="#e6ddf6"/>
+      <circle cx="5" cy="5" r="1.4" fill="#5b3e9e" fill-opacity="0.45"/>
+    </pattern>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#5a5a5a"/>
+    </marker>
+    <marker id="arrow-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#1c1c1c"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/>
+    </marker>
+  </defs>
+  <g id="layer-background" inkscape:groupmode="layer" inkscape:label="background">
+    <rect x="0.0" y="0.0" width="960.0" height="590.0" rx="0" fill="#ffffff" stroke="none" stroke-width="0"/>
+  </g>
+  <g id="layer-bytes" inkscape:groupmode="layer" inkscape:label="bytes">
+    <rect x="40.0" y="100.0" width="880.0" height="440.0" rx="8" fill="#ffffff" stroke="#2b5c9e" stroke-width="2"/>
+    <rect x="40.0" y="100.0" width="880.0" height="34.0" rx="8" fill="#cfe0f5" stroke="#2b5c9e" stroke-width="2"/>
+    <rect x="64.0" y="148.0" width="832.0" height="378.0" rx="8" fill="#ffffff" stroke="#2b5c9e" stroke-width="2"/>
+    <rect x="64.0" y="148.0" width="832.0" height="34.0" rx="8" fill="#cfe0f5" stroke="#2b5c9e" stroke-width="2"/>
+    <rect x="88.0" y="196.0" width="784.0" height="316.0" rx="8" fill="#ffffff" stroke="#2b5c9e" stroke-width="2"/>
+    <rect x="88.0" y="196.0" width="784.0" height="34.0" rx="8" fill="#cfe0f5" stroke="#2b5c9e" stroke-width="2"/>
+    <rect x="112.0" y="244.0" width="736.0" height="254.0" rx="8" fill="#ffffff" stroke="#2b5c9e" stroke-width="2"/>
+    <rect x="112.0" y="244.0" width="736.0" height="34.0" rx="8" fill="#cfe0f5" stroke="#2b5c9e" stroke-width="2"/>
+    <rect x="136.0" y="292.0" width="688.0" height="192.0" rx="8" fill="#ffffff" stroke="#3d4856" stroke-width="2"/>
+    <rect x="136.0" y="292.0" width="688.0" height="34.0" rx="8" fill="#eceff3" stroke="#3d4856" stroke-width="2"/>
+    <rect x="160.0" y="340.0" width="640.0" height="130.0" rx="8" fill="#ffffff" stroke="#3d4856" stroke-width="2"/>
+    <rect x="160.0" y="340.0" width="640.0" height="34.0" rx="8" fill="#eceff3" stroke="#3d4856" stroke-width="2"/>
+    <rect x="184.0" y="388.0" width="592.0" height="68.0" rx="8" fill="#c9ebd2" stroke="#2e7d45" stroke-width="2"/>
+    <rect x="184.0" y="388.0" width="592.0" height="34.0" rx="8" fill="#c9ebd2" stroke="#2e7d45" stroke-width="2"/>
+  </g>
+  <g id="layer-arrows" inkscape:groupmode="layer" inkscape:label="arrows">
+  </g>
+  <g id="layer-labels" inkscape:groupmode="layer" inkscape:label="labels">
+    <text x="40.0" y="46.0" font-size="24" font-weight="bold" fill="#1c1c1c" text-anchor="start">Where the letter in the image is</text>
+    <text x="40.0" y="74.0" font-size="16" font-weight="normal" fill="#5a5a5a" text-anchor="start">Seven steps, each one inside of the one before.</text>
+    <text x="54.0" y="123.0" font-size="15" font-family="'DejaVu Sans Mono', monospace" fill="#1c1c1c" text-anchor="start">dev+nvme</text>
+    <text x="190.0" y="122.0" font-size="15" font-weight="normal" fill="#1c1c1c" text-anchor="start">an SSD, with its serial number</text>
+    <text x="78.0" y="171.0" font-size="15" font-family="'DejaVu Sans Mono', monospace" fill="#1c1c1c" text-anchor="start">dev+gpt</text>
+    <text x="214.0" y="170.0" font-size="15" font-weight="normal" fill="#1c1c1c" text-anchor="start">its second partition</text>
+    <text x="102.0" y="219.0" font-size="15" font-family="'DejaVu Sans Mono', monospace" fill="#1c1c1c" text-anchor="start">dev+luks</text>
+    <text x="238.0" y="218.0" font-size="15" font-weight="normal" fill="#1c1c1c" text-anchor="start">an encrypted container</text>
+    <text x="126.0" y="267.0" font-size="15" font-family="'DejaVu Sans Mono', monospace" fill="#1c1c1c" text-anchor="start">dev+lvm</text>
+    <text x="262.0" y="266.0" font-size="15" font-weight="normal" fill="#1c1c1c" text-anchor="start">a logical volume, laptop/home</text>
+    <text x="150.0" y="315.0" font-size="15" font-family="'DejaVu Sans Mono', monospace" fill="#1c1c1c" text-anchor="start">ns+ext4</text>
+    <text x="286.0" y="314.0" font-size="15" font-weight="normal" fill="#1c1c1c" text-anchor="start">a file system, and in it the file backup.img</text>
+    <text x="174.0" y="363.0" font-size="15" font-family="'DejaVu Sans Mono', monospace" fill="#1c1c1c" text-anchor="start">ns+iso9660</text>
+    <text x="310.0" y="362.0" font-size="15" font-weight="normal" fill="#1c1c1c" text-anchor="start">a file system in that file, and in it letter.txt</text>
+    <text x="198.0" y="411.0" font-size="15" font-family="'DejaVu Sans Mono', monospace" fill="#1c1c1c" text-anchor="start">dat</text>
+    <text x="334.0" y="410.0" font-size="15" font-weight="normal" fill="#1c1c1c" text-anchor="start">six bytes: hello, and a line end</text>
+    <text x="480.0" y="570.0" font-size="16" font-weight="normal" fill="#5a5a5a" text-anchor="middle" font-style="italic">A file path would only have told you the name in the sixth box.</text>
+  </g>
+  <g id="layer-callouts" inkscape:groupmode="layer" inkscape:label="callouts">
+  </g>
+</svg>

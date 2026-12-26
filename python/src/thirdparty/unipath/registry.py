@@ -28,6 +28,7 @@ class Driver:
     defaults: Tuple[Tuple[str, str], ...] = ()  # static filter defaults
     families: Tuple[Tuple[str, ...], ...] = ()  # alternate-key families, primary key first
     native: bool = False  # a native scheme, written without "type+"
+    references: Tuple[str, ...] = ()  # id.* keys whose values name another entity (PPARSE-DRAFT.md)
 
     @property
     def is_root(self) -> bool:
@@ -135,6 +136,9 @@ _FILE_SYSTEMS = (
 )  # fmt: skip
 
 
+_FORMATS = ("safetensors", "gguf", "hdf5", "elf")
+
+
 def _register_standard_drivers() -> None:
     for name in _ROOT_DEVICES:
         register_driver(Driver("dev", name))
@@ -148,6 +152,12 @@ def _register_standard_drivers() -> None:
     for name in _FILE_SYSTEMS:
         register_driver(Driver("ns", name, block_inputs))
     register_driver(Driver("ns", "ntfs", block_inputs, time_encoding=FILETIME))
+    # pparse selectors (PPARSE-DRAFT.md): byte ranges, parse-tree nodes, named format parts.
+    register_driver(Driver("dat", "slice", input_types=("dat",)))
+    register_driver(Driver("ns", "pparse", input_types=("dat",)))
+    for name in _FORMATS:
+        register_driver(Driver("ns", name, input_types=("dat",)))
+    register_driver(Driver("ns", "safetensors-index", input_types=("dat",), references=("id.shard",)))
     # Root remote namespaces (native schemes).
     for name in ("smb", "nfs", "s3", "https", "ftp", "file"):
         register_driver(Driver("ns", name, native=True))

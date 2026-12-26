@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd" viewBox="0 0 960 500" font-family="Inter, 'DejaVu Sans', Arial, sans-serif" fill="#1c1c1c">
+  <title>Two programs, one address</title>
+  <desc>Ten steps. The first six, from the SSD to the archive file and its checksum, come from unipath resolve. The last four, gzip, tar, zip and safetensors, are followed by pparse, which starts at the file.</desc>
+  <sodipodi:namedview pagecolor="#ffffff" bordercolor="#666666" borderopacity="1" inkscape:pageopacity="0" inkscape:pageshadow="2" inkscape:document-units="px"/>
+  <defs>
+    <pattern id="hatch-part" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="9" height="9" fill="#c9ebd2"/>
+      <line x1="0" y1="0" x2="0" y2="9" stroke="#2e7d45" stroke-width="3" stroke-opacity="0.55"/>
+    </pattern>
+    <pattern id="hatch-derived" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="9" height="9" fill="#fde6c8"/>
+      <line x1="0" y1="0" x2="0" y2="9" stroke="#b85c00" stroke-width="3" stroke-opacity="0.5"/>
+    </pattern>
+    <pattern id="hatch-opaque" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#e6e6e6"/>
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#8a8a8a" stroke-width="2.2" stroke-opacity="0.6"/>
+    </pattern>
+    <pattern id="dots-index" width="10" height="10" patternUnits="userSpaceOnUse">
+      <rect width="10" height="10" fill="#e6ddf6"/>
+      <circle cx="5" cy="5" r="1.4" fill="#5b3e9e" fill-opacity="0.45"/>
+    </pattern>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#5a5a5a"/>
+    </marker>
+    <marker id="arrow-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#1c1c1c"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/>
+    </marker>
+  </defs>
+  <g id="layer-background" inkscape:groupmode="layer" inkscape:label="background">
+    <rect x="0.0" y="0.0" width="960.0" height="500.0" rx="0" fill="#ffffff" stroke="none" stroke-width="0"/>
+  </g>
+  <g id="layer-bytes" inkscape:groupmode="layer" inkscape:label="bytes">
+    <rect x="40.0" y="100.0" width="420.0" height="340.0" rx="8" fill="#fafafa" stroke="#c4c4c4" stroke-width="2"/>
+    <rect x="500.0" y="100.0" width="420.0" height="340.0" rx="8" fill="#fafafa" stroke="#c4c4c4" stroke-width="2"/>
+    <rect x="60.0" y="148.0" width="380.0" height="34.0" rx="6" fill="#cfe0f5" stroke="#2b5c9e" stroke-width="2"/>
+    <rect x="60.0" y="190.0" width="380.0" height="34.0" rx="6" fill="#cfe0f5" stroke="#2b5c9e" stroke-width="2"/>
+    <rect x="60.0" y="232.0" width="380.0" height="34.0" rx="6" fill="#cfe0f5" stroke="#2b5c9e" stroke-width="2"/>
+    <rect x="60.0" y="274.0" width="380.0" height="34.0" rx="6" fill="#cfe0f5" stroke="#2b5c9e" stroke-width="2"/>
+    <rect x="60.0" y="316.0" width="380.0" height="34.0" rx="6" fill="#eceff3" stroke="#3d4856" stroke-width="2"/>
+    <rect x="60.0" y="372.0" width="380.0" height="50.0" rx="6" fill="#c9ebd2" stroke="#2e7d45" stroke-width="2"/>
+    <rect x="520.0" y="372.0" width="380.0" height="50.0" rx="6" fill="#c9ebd2" stroke="#2e7d45" stroke-width="2"/>
+    <rect x="520.0" y="316.0" width="380.0" height="50.0" rx="6" fill="#eceff3" stroke="#3d4856" stroke-width="2"/>
+    <rect x="520.0" y="260.0" width="380.0" height="50.0" rx="6" fill="#eceff3" stroke="#3d4856" stroke-width="2"/>
+    <rect x="520.0" y="204.0" width="380.0" height="50.0" rx="6" fill="#eceff3" stroke="#3d4856" stroke-width="2"/>
+  </g>
+  <g id="layer-arrows" inkscape:groupmode="layer" inkscape:label="arrows">
+    <line x1="442.0" y1="397.0" x2="516.0" y2="397.0" stroke="#1c1c1c" stroke-width="2.4" marker-end="url(#arrow-ink)"/>
+    <line x1="30.0" y1="150.0" x2="30.0" y2="420.0" stroke="#5a5a5a" stroke-width="2.2" marker-end="url(#arrow)"/>
+    <line x1="930.0" y1="420.0" x2="930.0" y2="206.0" stroke="#5a5a5a" stroke-width="2.2" marker-end="url(#arrow)"/>
+  </g>
+  <g id="layer-labels" inkscape:groupmode="layer" inkscape:label="labels">
+    <text x="40.0" y="46.0" font-size="24" font-weight="bold" fill="#1c1c1c" text-anchor="start">Two programs, one address</text>
+    <text x="40.0" y="74.0" font-size="16" font-weight="normal" fill="#5a5a5a" text-anchor="start">The way from the disk to two numbers of a neural network.</text>
+    <text x="60.0" y="130.0" font-size="18" font-weight="bold" fill="#1c1c1c" text-anchor="start">unipath resolve</text>
+    <text x="440.0" y="130.0" font-size="14" font-weight="normal" fill="#5a5a5a" text-anchor="end">asks the computer</text>
+    <text x="520.0" y="130.0" font-size="18" font-weight="bold" fill="#1c1c1c" text-anchor="start">pparse get</text>
+    <text x="900.0" y="130.0" font-size="14" font-weight="normal" fill="#5a5a5a" text-anchor="end">reads the file</text>
+    <text x="74.0" y="171.0" font-size="15" font-family="'DejaVu Sans Mono', monospace" fill="#1c1c1c" text-anchor="start">dev+nvme</text>
+    <text x="426.0" y="170.0" font-size="15" font-weight="normal" fill="#5a5a5a" text-anchor="end">the SSD</text>
+    <text x="74.0" y="213.0" font-size="15" font-family="'DejaVu Sans Mono', monospace" fill="#1c1c1c" text-anchor="start">dev+gpt</text>
+    <text x="426.0" y="212.0" font-size="15" font-weight="normal" fill="#5a5a5a" text-anchor="end">its partition</text>
+    <text x="74.0" y="255.0" font-size="15" font-family="'DejaVu Sans Mono', monospace" fill="#1c1c1c" text-anchor="start">dev+luks</text>
+    <text x="426.0" y="254.0" font-size="15" font-weight="normal" fill="#5a5a5a" text-anchor="end">decrypted</text>
+    <text x="74.0" y="297.0" font-size="15" font-family="'DejaVu Sans Mono', monospace" fill="#1c1c1c" text-anchor="start">dev+lvm</text>
+    <text x="426.0" y="296.0" font-size="15" font-weight="normal" fill="#5a5a5a" text-anchor="end">the volume</text>
+    <text x="74.0" y="339.0" font-size="15" font-family="'DejaVu Sans Mono', monospace" fill="#1c1c1c" text-anchor="start">ns+ext4</text>
+    <text x="426.0" y="338.0" font-size="15" font-weight="normal" fill="#5a5a5a" text-anchor="end">delivery.tar.gz</text>
+    <text x="74.0" y="402.0" font-size="15" font-family="'DejaVu Sans Mono', monospace" fill="#1c1c1c" text-anchor="start">dat</text>
+    <text x="426.0" y="402.0" font-size="15" font-weight="normal" fill="#5a5a5a" text-anchor="end">303 bytes, with their checksum</text>
+    <text x="534.0" y="402.0" font-size="15" font-family="'DejaVu Sans Mono', monospace" fill="#1c1c1c" text-anchor="start">dat+gzip</text>
+    <text x="886.0" y="402.0" font-size="15" font-weight="normal" fill="#5a5a5a" text-anchor="end">unpacked</text>
+    <text x="534.0" y="346.0" font-size="15" font-family="'DejaVu Sans Mono', monospace" fill="#1c1c1c" text-anchor="start">ns+tar</text>
+    <text x="886.0" y="346.0" font-size="15" font-weight="normal" fill="#5a5a5a" text-anchor="end">release.zip</text>
+    <text x="534.0" y="290.0" font-size="15" font-family="'DejaVu Sans Mono', monospace" fill="#1c1c1c" text-anchor="start">ns+zip</text>
+    <text x="886.0" y="290.0" font-size="15" font-weight="normal" fill="#5a5a5a" text-anchor="end">model.safetensors</text>
+    <text x="534.0" y="234.0" font-size="15" font-family="'DejaVu Sans Mono', monospace" fill="#1c1c1c" text-anchor="start">ns+safetensors</text>
+    <text x="886.0" y="234.0" font-size="15" font-weight="normal" fill="#5a5a5a" text-anchor="end">bias, 8 bytes</text>
+    <text x="480.0" y="476.0" font-size="16" font-weight="normal" fill="#5a5a5a" text-anchor="middle" font-style="italic">The file is where they meet, and the checksum says that it’s the same one.</text>
+  </g>
+  <g id="layer-callouts" inkscape:groupmode="layer" inkscape:label="callouts">
+  </g>
+</svg>

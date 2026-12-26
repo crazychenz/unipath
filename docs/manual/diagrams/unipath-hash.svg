@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd" viewBox="0 0 960 460" font-family="Inter, 'DejaVu Sans', Arial, sans-serif" fill="#1c1c1c">
+  <title>A picture with a long exposure</title>
+  <desc>First size and date are asked for, then the file is read from beginning to end, then size and date are asked for again. If everything agrees the checksum is written down, else it is left out with a warning.</desc>
+  <sodipodi:namedview pagecolor="#ffffff" bordercolor="#666666" borderopacity="1" inkscape:pageopacity="0" inkscape:pageshadow="2" inkscape:document-units="px"/>
+  <defs>
+    <pattern id="hatch-part" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="9" height="9" fill="#c9ebd2"/>
+      <line x1="0" y1="0" x2="0" y2="9" stroke="#2e7d45" stroke-width="3" stroke-opacity="0.55"/>
+    </pattern>
+    <pattern id="hatch-derived" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="9" height="9" fill="#fde6c8"/>
+      <line x1="0" y1="0" x2="0" y2="9" stroke="#b85c00" stroke-width="3" stroke-opacity="0.5"/>
+    </pattern>
+    <pattern id="hatch-opaque" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#e6e6e6"/>
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#8a8a8a" stroke-width="2.2" stroke-opacity="0.6"/>
+    </pattern>
+    <pattern id="dots-index" width="10" height="10" patternUnits="userSpaceOnUse">
+      <rect width="10" height="10" fill="#e6ddf6"/>
+      <circle cx="5" cy="5" r="1.4" fill="#5b3e9e" fill-opacity="0.45"/>
+    </pattern>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#5a5a5a"/>
+    </marker>
+    <marker id="arrow-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#1c1c1c"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/>
+    </marker>
+  </defs>
+  <g id="layer-background" inkscape:groupmode="layer" inkscape:label="background">
+    <rect x="0.0" y="0.0" width="960.0" height="460.0" rx="0" fill="#ffffff" stroke="none" stroke-width="0"/>
+  </g>
+  <g id="layer-bytes" inkscape:groupmode="layer" inkscape:label="bytes">
+    <rect x="40.0" y="110.0" width="190.0" height="96.0" rx="8" fill="#cfe0f5" stroke="#2b5c9e" stroke-width="2"/>
+    <rect x="290.0" y="110.0" width="380.0" height="96.0" rx="8" fill="#fde6c8" stroke="#b85c00" stroke-width="2"/>
+    <rect x="730.0" y="110.0" width="190.0" height="96.0" rx="8" fill="#cfe0f5" stroke="#2b5c9e" stroke-width="2"/>
+    <rect x="640.0" y="254.0" width="280.0" height="56.0" rx="8" fill="#eceff3" stroke="#3d4856" stroke-width="2"/>
+    <rect x="330.0" y="326.0" width="226.0" height="64.0" rx="8" fill="#c9ebd2" stroke="#2e7d45" stroke-width="2"/>
+    <rect x="700.0" y="348.0" width="220.0" height="64.0" rx="8" fill="#f3f3f3" stroke="#8a8a8a" stroke-width="2" stroke-dasharray="6 4"/>
+  </g>
+  <g id="layer-arrows" inkscape:groupmode="layer" inkscape:label="arrows">
+    <line x1="232.0" y1="158.0" x2="286.0" y2="158.0" stroke="#1c1c1c" stroke-width="2.4" marker-end="url(#arrow-ink)"/>
+    <line x1="672.0" y1="158.0" x2="726.0" y2="158.0" stroke="#1c1c1c" stroke-width="2.4" marker-end="url(#arrow-ink)"/>
+    <line x1="825.0" y1="208.0" x2="825.0" y2="250.0" stroke="#1c1c1c" stroke-width="2.4" marker-end="url(#arrow-ink)"/>
+    <line x1="700.0" y1="312.0" x2="560.0" y2="344.0" stroke="#1c1c1c" stroke-width="2.4" marker-end="url(#arrow-ink)"/>
+    <line x1="825.0" y1="312.0" x2="825.0" y2="344.0" stroke="#1c1c1c" stroke-width="2.4" marker-end="url(#arrow-ink)"/>
+  </g>
+  <g id="layer-labels" inkscape:groupmode="layer" inkscape:label="labels">
+    <text x="40.0" y="46.0" font-size="24" font-weight="bold" fill="#1c1c1c" text-anchor="start">A picture with a long exposure</text>
+    <text x="40.0" y="74.0" font-size="16" font-weight="normal" fill="#5a5a5a" text-anchor="start">Look, read, look again.</text>
+    <text x="135.0" y="144.0" font-size="16" font-weight="bold" fill="#1c1c1c" text-anchor="middle">Look</text>
+    <text x="135.0" y="167.0" font-size="14" font-weight="normal" fill="#5a5a5a" text-anchor="middle">size and date</text>
+    <text x="135.0" y="186.0" font-size="14" font-weight="normal" fill="#5a5a5a" text-anchor="middle">of the open file</text>
+    <text x="480.0" y="144.0" font-size="16" font-weight="bold" fill="#1c1c1c" text-anchor="middle">Read</text>
+    <text x="480.0" y="167.0" font-size="14" font-weight="normal" fill="#5a5a5a" text-anchor="middle">from beginning to end</text>
+    <text x="480.0" y="186.0" font-size="14" font-weight="normal" fill="#5a5a5a" text-anchor="middle">seconds or minutes</text>
+    <text x="825.0" y="144.0" font-size="16" font-weight="bold" fill="#1c1c1c" text-anchor="middle">Look again</text>
+    <text x="825.0" y="167.0" font-size="14" font-weight="normal" fill="#5a5a5a" text-anchor="middle">size and date</text>
+    <text x="825.0" y="186.0" font-size="14" font-weight="normal" fill="#5a5a5a" text-anchor="middle">of the open file</text>
+    <text x="480.0" y="236.0" font-size="14" font-weight="normal" fill="#5a5a5a" text-anchor="middle">Anybody may write to the file meanwhile.</text>
+    <text x="780.0" y="288.0" font-size="16" font-weight="bold" fill="#1c1c1c" text-anchor="middle">Is everything as it was?</text>
+    <text x="600.0" y="318.0" font-size="14" font-weight="normal" fill="#5a5a5a" text-anchor="middle">yes</text>
+    <text x="838.0" y="334.0" font-size="14" font-weight="normal" fill="#5a5a5a" text-anchor="start">no</text>
+    <text x="443.0" y="352.0" font-size="16" font-weight="bold" fill="#1c1c1c" text-anchor="middle">checksum and size</text>
+    <text x="443.0" y="375.0" font-size="14" font-weight="normal" fill="#5a5a5a" text-anchor="middle">about the same moment</text>
+    <text x="810.0" y="374.0" font-size="16" font-weight="bold" fill="#1c1c1c" text-anchor="middle">no checksum</text>
+    <text x="810.0" y="397.0" font-size="14" font-weight="normal" fill="#5a5a5a" text-anchor="middle">and a warning</text>
+    <text x="480.0" y="444.0" font-size="16" font-weight="normal" fill="#5a5a5a" text-anchor="middle" font-style="italic">The bytes are counted while reading, and their number has to agree, too.</text>
+  </g>
+  <g id="layer-callouts" inkscape:groupmode="layer" inkscape:label="callouts">
+  </g>
+</svg>

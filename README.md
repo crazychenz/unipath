@@ -338,3 +338,7 @@ Notes:
 - `git push origin main:publish` is a fast-forward as long as `main` only moves forward; if `publish` has diverged, add `--force` (only `publish`, never a release branch you have released from).
 - The Python distribution is only attached to the GitHub release. Nothing is uploaded to PyPI.
 - The Python tests run on `ubuntu-24.04` rather than `ubuntu-latest` so every supported Python stays available.
+
+## Draft pparse selectors
+
+The proposed pparse selectors are described in [PPARSE-DRAFT.md](PPARSE-DRAFT.md).

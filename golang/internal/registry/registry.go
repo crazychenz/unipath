@@ -36,6 +36,8 @@ type Driver struct {
 	Defaults map[string]string
 	// Families are alternate-key families; the first key is the primary key.
 	Families [][]string
+	// References lists id.* keys whose values name another entity (PPARSE-DRAFT.md).
+	References []string
 }
 
 var drivers = map[string]*Driver{}
@@ -56,6 +58,13 @@ func init() {
 		add(Driver{Type: "ns", Name: n, Time: UnixSeconds})
 	}
 	add(Driver{Type: "ns", Name: "ntfs", Time: FileTime})
+	// pparse selectors (PPARSE-DRAFT.md): byte ranges, parse-tree nodes, named format parts.
+	add(Driver{Type: "dat", Name: "slice"})
+	add(Driver{Type: "ns", Name: "pparse"})
+	for _, n := range []string{"safetensors", "gguf", "hdf5", "elf"} {
+		add(Driver{Type: "ns", Name: n})
+	}
+	add(Driver{Type: "ns", Name: "safetensors-index", References: []string{"id.shard"}})
 	for _, n := range []string{"smb", "nfs"} {
 		add(Driver{Type: "ns", Name: n, Time: UnixSeconds})
 	}

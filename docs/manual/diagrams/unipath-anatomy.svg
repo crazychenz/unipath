@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd" viewBox="0 0 960 330" font-family="Inter, 'DejaVu Sans', Arial, sans-serif" fill="#1c1c1c">
+  <title>One step</title>
+  <desc>The step ns+ext4:/letter.txt?is.inode=1310725&amp;is.mtime=1764323998 divided into type, driver, path and keys.</desc>
+  <sodipodi:namedview pagecolor="#ffffff" bordercolor="#666666" borderopacity="1" inkscape:pageopacity="0" inkscape:pageshadow="2" inkscape:document-units="px"/>
+  <defs>
+    <pattern id="hatch-part" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="9" height="9" fill="#c9ebd2"/>
+      <line x1="0" y1="0" x2="0" y2="9" stroke="#2e7d45" stroke-width="3" stroke-opacity="0.55"/>
+    </pattern>
+    <pattern id="hatch-derived" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="9" height="9" fill="#fde6c8"/>
+      <line x1="0" y1="0" x2="0" y2="9" stroke="#b85c00" stroke-width="3" stroke-opacity="0.5"/>
+    </pattern>
+    <pattern id="hatch-opaque" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#e6e6e6"/>
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#8a8a8a" stroke-width="2.2" stroke-opacity="0.6"/>
+    </pattern>
+    <pattern id="dots-index" width="10" height="10" patternUnits="userSpaceOnUse">
+      <rect width="10" height="10" fill="#e6ddf6"/>
+      <circle cx="5" cy="5" r="1.4" fill="#5b3e9e" fill-opacity="0.45"/>
+    </pattern>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#5a5a5a"/>
+    </marker>
+    <marker id="arrow-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#1c1c1c"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/>
+    </marker>
+  </defs>
+  <g id="layer-background" inkscape:groupmode="layer" inkscape:label="background">
+    <rect x="0.0" y="0.0" width="960.0" height="330.0" rx="0" fill="#ffffff" stroke="none" stroke-width="0"/>
+  </g>
+  <g id="layer-bytes" inkscape:groupmode="layer" inkscape:label="bytes">
+    <rect x="31.2" y="116.0" width="29.2" height="50.0" rx="6" fill="#eceff3" stroke="#3d4856" stroke-width="2"/>
+    <rect x="95.0" y="116.0" width="58.4" height="50.0" rx="6" fill="#eceff3" stroke="#3d4856" stroke-width="2"/>
+    <rect x="188.0" y="116.0" width="160.6" height="50.0" rx="6" fill="#c9ebd2" stroke="#2e7d45" stroke-width="2"/>
+    <rect x="383.2" y="116.0" width="233.6" height="50.0" rx="6" fill="#fde6c8" stroke="#b85c00" stroke-width="2"/>
+    <rect x="651.4" y="116.0" width="277.4" height="50.0" rx="6" fill="#fde6c8" stroke="#b85c00" stroke-width="2"/>
+  </g>
+  <g id="layer-arrows" inkscape:groupmode="layer" inkscape:label="arrows">
+    <line x1="45.8" y1="168.0" x2="45.8" y2="196.0" stroke="#5a5a5a" stroke-width="2"/>
+    <line x1="124.2" y1="168.0" x2="124.2" y2="196.0" stroke="#5a5a5a" stroke-width="2"/>
+    <line x1="268.3" y1="168.0" x2="268.3" y2="196.0" stroke="#5a5a5a" stroke-width="2"/>
+    <line x1="500.0" y1="168.0" x2="500.0" y2="196.0" stroke="#5a5a5a" stroke-width="2"/>
+    <line x1="790.1" y1="168.0" x2="790.1" y2="196.0" stroke="#5a5a5a" stroke-width="2"/>
+  </g>
+  <g id="layer-labels" inkscape:groupmode="layer" inkscape:label="labels">
+    <text x="40.0" y="46.0" font-size="24" font-weight="bold" fill="#1c1c1c" text-anchor="start">One step</text>
+    <text x="40.0" y="74.0" font-size="16" font-weight="normal" fill="#5a5a5a" text-anchor="start">Four parts, of which the last two may be empty.</text>
+    <text x="45.8" y="218.0" font-size="16" font-weight="bold" fill="#1c1c1c" text-anchor="middle">type</text>
+    <text x="45.8" y="240.0" font-size="14" font-weight="normal" fill="#5a5a5a" text-anchor="middle">what it</text>
+    <text x="45.8" y="259.0" font-size="14" font-weight="normal" fill="#5a5a5a" text-anchor="middle">gives</text>
+    <text x="45.8" y="148.0" font-size="20" font-family="'DejaVu Sans Mono', monospace" fill="#1c1c1c" text-anchor="middle">ns</text>
+    <text x="77.7" y="148.0" font-size="20" font-family="'DejaVu Sans Mono', monospace" fill="#1c1c1c" text-anchor="middle">+</text>
+    <text x="124.2" y="218.0" font-size="16" font-weight="bold" fill="#1c1c1c" text-anchor="middle">driver</text>
+    <text x="124.2" y="240.0" font-size="14" font-weight="normal" fill="#5a5a5a" text-anchor="middle">which</text>
+    <text x="124.2" y="259.0" font-size="14" font-weight="normal" fill="#5a5a5a" text-anchor="middle">kind</text>
+    <text x="124.2" y="148.0" font-size="20" font-family="'DejaVu Sans Mono', monospace" fill="#1c1c1c" text-anchor="middle">ext4</text>
+    <text x="170.7" y="148.0" font-size="20" font-family="'DejaVu Sans Mono', monospace" fill="#1c1c1c" text-anchor="middle">:</text>
+    <text x="268.3" y="218.0" font-size="16" font-weight="bold" fill="#1c1c1c" text-anchor="middle">path</text>
+    <text x="268.3" y="240.0" font-size="14" font-weight="normal" fill="#5a5a5a" text-anchor="middle">which thing</text>
+    <text x="268.3" y="259.0" font-size="14" font-weight="normal" fill="#5a5a5a" text-anchor="middle">you want from it</text>
+    <text x="268.3" y="148.0" font-size="20" font-family="'DejaVu Sans Mono', monospace" fill="#1c1c1c" text-anchor="middle">/letter.txt</text>
+    <text x="365.9" y="148.0" font-size="20" font-family="'DejaVu Sans Mono', monospace" fill="#1c1c1c" text-anchor="middle">?</text>
+    <text x="500.0" y="218.0" font-size="16" font-weight="bold" fill="#1c1c1c" text-anchor="middle">key</text>
+    <text x="500.0" y="240.0" font-size="14" font-weight="normal" fill="#5a5a5a" text-anchor="middle">a pair of a name</text>
+    <text x="500.0" y="259.0" font-size="14" font-weight="normal" fill="#5a5a5a" text-anchor="middle">and a value</text>
+    <text x="500.0" y="148.0" font-size="20" font-family="'DejaVu Sans Mono', monospace" fill="#1c1c1c" text-anchor="middle">is.inode=1310725</text>
+    <text x="634.1" y="148.0" font-size="20" font-family="'DejaVu Sans Mono', monospace" fill="#1c1c1c" text-anchor="middle">&amp;</text>
+    <text x="790.1" y="218.0" font-size="16" font-weight="bold" fill="#1c1c1c" text-anchor="middle">another key</text>
+    <text x="790.1" y="240.0" font-size="14" font-weight="normal" fill="#5a5a5a" text-anchor="middle">as many</text>
+    <text x="790.1" y="259.0" font-size="14" font-weight="normal" fill="#5a5a5a" text-anchor="middle">as you like</text>
+    <text x="790.1" y="148.0" font-size="20" font-family="'DejaVu Sans Mono', monospace" fill="#1c1c1c" text-anchor="middle">is.mtime=1764323998</text>
+    <text x="480.0" y="306.0" font-size="16" font-weight="normal" fill="#5a5a5a" text-anchor="middle" font-style="italic">The plus sign, the colon, the question mark and the ampersand only separate.</text>
+  </g>
+  <g id="layer-callouts" inkscape:groupmode="layer" inkscape:label="callouts">
+  </g>
+</svg>

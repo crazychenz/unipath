@@ -9,7 +9,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 from typing import List, Optional
 
-from thirdparty.unipath import registry
+from thirdparty.unipath import registry, selectors
 from thirdparty.unipath.model import Anchor, Chain, Element
 
 
@@ -41,6 +41,9 @@ def check(chain: Chain) -> List[Problem]:
             problems.append(
                 Problem(index, "error", "an ns element in the middle needs a non-root path to select data")
             )
+        bad = selectors.check_selector(item)
+        if bad:
+            problems.append(Problem(index, "error", bad))
         _check_input(item, driver, index, flowing, problems)
         flowing = item.type.value
         if flowing == "ns":
