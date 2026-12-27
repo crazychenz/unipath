@@ -14,25 +14,23 @@ part for developers. It's written for somebody who can program a little and know
 
 ## Building it
 
-The build pipeline and the page design live in the yannt repository, and the pipeline runs in Docker. From `docs/pipeline` there:
+The [yannt workspace](https://github.com/third-party-dev/yannt-ws) builds it, with docpub, in Docker or podman. The page design is
+pparse's, so all three have to be beside each other in `packages/`, as they are there. In the top folder of the workspace:
 
 ```sh
-./build.sh --manual unipath=../../../unipath/docs/manual --manifest unipath --targets web,epub,pdf
+packages/docpub/bin/docpub build --project-root packages --manifest unipath/docs/manual/manifest.yml --targets web,epub,pdf --out outputs/unipath
 ```
 
-`--manual unipath=DIR` says where this folder is, relative to where you are, and `--manifest unipath` says to build it as a
-book of its own. The result is in `out/`.
-
-The same option puts chapters of this manual into another book. The combined yannt volume does that: its manifest has an
-entry `{manual: unipath, parts: [...]}`, and it's built with `./build.sh bible` in `docs/manual-next` of that repository.
+Its chapters are also a part of the bible, the volume with all manuals. Its manifest there, `docs/bible.yml`, has an
+entry `{manual: unipath, parts: [...]}`, and it's built with `./do docs`.
 A new chapter has to be named there too, under `parts` or under `skip`. Otherwise the build stops and says so.
 
 ## Checking the examples
 
-Every command in the text has been run, and its output is what came out. To run them again, with yannt beside this repository:
+Every command in the text has been run, and its output is what came out. To run them again, in the top folder of the workspace:
 
 ```sh
-python3 ../../../yannt/docs/manual-next/tools/check_examples.py chapters/*.md
+python3 docs/tools/check_examples.py packages/unipath/docs/manual/chapters/*.md
 ```
 
 `--fill` writes the output into code blocks that have a command and nothing else. The examples need no root rights and no

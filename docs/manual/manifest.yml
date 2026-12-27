@@ -4,8 +4,8 @@ subtitle: "One address for anything, from the disk down to the last byte"
 version: "0.1 (draft)"
 toc_depth: 2
 number_depth: 1
-theme: ../manual-next/theme/book.css
-print_theme: ../manual-next/theme/print.css
+theme: ../../../pparse/docs/manual-next/theme/book.css
+print_theme: ../../../pparse/docs/manual-next/theme/print.css
 parts:
   - {id: about, type: md, src: chapters/about.md, numbered: false}
   - {id: part-unipath, type: md, src: chapters/part-unipath.md, numbered: false}
