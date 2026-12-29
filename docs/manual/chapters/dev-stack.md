@@ -2,11 +2,7 @@
 
 <!-- files from: computer -->
 
-In the 1870s, Heinrich Schliemann dug for Troy. There was a hill in Turkey with several cities in it, one built on the ruins of the other, and he was sure that Homer's Troy had to be near the bottom. So he had a wide trench dug straight through the upper layers. Near the bottom he found gold, and called it the treasure of Priam, the king in Homer's story.
-
-The gold was a thousand years too old. The city he'd been looking for was in one of the layers that his workers had dug away.
-
-Under a file there are layers too, and each was put there for a reason. A program that digs for the disk and misses one of them has a clean, plausible and wrong answer.
+Under a file system there can be a volume, an encrypted layer, a partition and a disk. This chapter shows how unipath finds all of these layers on Linux, and what it does about one that it can't identify.
 
 > **The question.** A file system is on a device, which may be on another device. How do you find all layers, in the right order, and what do you do about one that you can't identify?
 
@@ -110,7 +106,9 @@ That's a limit of the notation, and not one of the program. A tree would be exac
 
 ## The missing layer
 
-Now for Schliemann's mistake. We take away udev's notes about the partition. The disk can't be read either, so nobody can say what kind of partition it is:
+The worst mistake is to miss a layer and not notice. In the 1870s, Heinrich Schliemann dug for Troy in a hill with several cities in it, one built on the ruins of the other, and had a wide trench dug straight through the upper layers. Near the bottom there was gold, and Schliemann called it the treasure of Priam, the king in Homer's story. It was a thousand years too old. The right city was in one of the layers that the workers had dug away.
+
+Let's see what unipath does. We take away udev's notes about the partition. The disk can't be read either, so nobody can say what kind of partition it is:
 
 ```console
 $ rm pc/run/udev/data/b259:2

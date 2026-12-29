@@ -14,9 +14,10 @@ if ! command -v "$program" >/dev/null; then
   cat >&2 <<'HELP'
 Get it once, for all packages:
   git clone git@github.com:third-party-dev/docpub.git
-  docpub/do install        # links docpub into ~/.local/bin
+  docpub/do install        # links docpub into ~/.local/bin; it needs Docker or Podman
+Or, in an environment that has what docpub's Dockerfile installs: pip install ./docpub
 Or say where it is: DOCPUB=/path/to/docpub/bin/docpub ./do docs
-It also needs Docker or Podman.
+In yannt-ws, `./do run NAME docs` in the top folder brings it along.
 HELP
   exit 127
 fi

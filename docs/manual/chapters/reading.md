@@ -2,11 +2,7 @@
 
 <!-- files from: computer -->
 
-Before 1753, a plant's name was a description. Catnip's was *Nepeta floribus interrupte spicatis pedunculatis*: the Nepeta with flowers in a stalked, interrupted spike. It told you exactly what to look for. It was also hopeless as a name, since every new species could make it necessary to describe the old ones more closely.
-
-That year, Carl Linnaeus published a catalog of plants, and gave each a second name beside the long one, of just two words. Catnip was *Nepeta cataria*. The first word said which group it belongs to, the second which one of the group it is. The description was still there for whoever needed it. But the name had a form, and people have used that form ever since.
-
-A unipath has both in it: a short name for each step, and a description to go with it. Once you see which is which, the long lines get short.
+This chapter takes a unipath apart: its steps, their types, names and keys, and the two forms in which it can be written.
 
 > **The question.** What do the pieces of a unipath mean, and which of them can you ignore?
 
@@ -100,6 +96,8 @@ ns+ext4:/why%3F%20100%25%20%231.txt
 `%3F` is a question mark, `%25` a percent sign, `%20` a space and `%23` a `#`. Because a `#` in a name is always written like that, a bare one can only mean the start of the next step. You can take a unipath apart at every `#` without looking at anything else.
 
 ## Two ways to write the same
+
+Before 1753, a plant's name was a description. Catnip's was *Nepeta floribus interrupte spicatis pedunculatis*, the Nepeta with flowers in a stalked, interrupted spike. Then Carl Linnaeus gave each plant a second name beside the long one, of just two words: *Nepeta cataria*. The description was still there for whoever needed it. A unipath has a long and a short form, too, and both mean the same.
 
 By default, unipath prints the **canonical** form. It has everything in it and there's just one way to write it, so two programs that mean the same thing will print the same characters. For people there's the **brief** form:
 

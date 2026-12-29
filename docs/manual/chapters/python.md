@@ -2,9 +2,7 @@
 
 <!-- files from: computer -->
 
-There's a comic by Randall Munroe, from 2007, in which a school calls a mother. They've lost this year's student records. Did she really name her son `Robert'); DROP TABLE Students;--`? Yes, she says. Little Bobby Tables, we call him.
-
-Programmers laugh, and then they go and check their own code. The school's program had put a name into a sentence for its database, and the database couldn't see where the name ended. Any notation has this problem as soon as it contains names that somebody else picked. File names are picked by other people all day long.
+The Python package `thirdparty.unipath` builds, reads and checks unipaths, so that a program never has to glue strings together. This chapter shows its functions.
 
 > **The question.** How do you make unipaths in a program, read them, and check them, without ever gluing strings together?
 
@@ -39,6 +37,8 @@ The keys are ordinary arguments. `is_size=6` becomes `is.size=6`, and `hint_seri
 A chain never changes. Adding a step gives you a new one, and the old one stays as it was. You can keep `disk`, and use it for a hundred files.
 
 ## Why not just glue?
+
+In a comic by Randall Munroe, from 2007, a school has lost this year's student records and calls a mother. Did she really name her son `Robert'); DROP TABLE Students;--`? Yes, she says. Little Bobby Tables, we call him. Any notation has this problem as soon as it contains names that somebody else picked, and file names are picked by other people all day long.
 
 Here's a file name with bad intentions, or perhaps only with a strange history:
 

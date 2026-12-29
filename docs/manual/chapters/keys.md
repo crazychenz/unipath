@@ -3,11 +3,7 @@
 <!-- files from: computer -->
 <!-- files from: reading -->
 
-In 1556, a man called Martin Guerre walked back into the French village he had left eight years before. He knew people's names. He knew things that only Martin could know. His wife took him in, and they had children together. Only his uncle had doubts, and four years later the question was before a court: is this Martin Guerre?
-
-Witnesses came by the dozen. Many said yes, many said no, and others couldn't tell. The judges were inclined to believe him. Then a man with a wooden leg came into the room, and said that *he* was Martin Guerre.
-
-What the judges had been weighing was never one question, but two. Who is meant by "Martin Guerre"? And what speaks for or against this man being him? A name can't answer the second question, and evidence can't answer the first.
+The keys after the question mark of a unipath are of four kinds. Some belong to the address, and the others say how you'd recognize the thing. This chapter shows which is which, and how two unipaths are compared.
 
 > **The question.** A unipath says where something is, and also what it looked like. If two unipaths differ a little, are they about the same thing?
 
@@ -23,6 +19,8 @@ The keys after the question mark have a short prefix, and the prefix says what a
 | `cred.` | which login was used | `cred.user=ana` | nothing |
 
 The first kind belongs to the address. Without `id.index=2`, you wouldn't know which partition to open. The other three describe, and you could leave them all out and still get there.
+
+A court once had to keep the two apart. In 1556, a man called Martin Guerre walked back into the French village he had left eight years before. He knew things that only Martin could know, and his wife took him in. Four years later the question was before a court: is this Martin Guerre? Many witnesses said yes, many said no, and others couldn't tell. Then a man with a wooden leg came into the room, and said that *he* was Martin Guerre. Who is meant by a name is one question. What speaks for or against this man being him is another.
 
 *Isn't a serial number the best identification there is?* You'd think so. But a serial number is only what a device says about itself, and plenty of cheap USB sticks all say the same. The label of a disk is copied with the disk, if you clone it. So these are hints. They can support a claim, and never settle it.
 
@@ -163,5 +161,5 @@ You've now seen all of the notation. Whether it's a good one is another question
 ## Try it
 
 1. Change only the date of the letter, with `touch home/letter.txt`. What does `compare.py` say? *(A conflict in `is.mtime`. The checksum agrees, so you know that it's harmless.)*
-2. The court's evidence: which kind of key would you use for a scar, a signature, a wooden leg?
+2. The evidence in the case of Martin Guerre: which kind of key would you use for a scar, a signature, a wooden leg?
 3. Why is the inode number an `is.` key and not an `id.` key? *(The path already says which file is meant. A file that was saved by an editor often gets a new inode number, and it's still the file you mean.)*

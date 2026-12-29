@@ -2,15 +2,13 @@
 
 <!-- files from: computer -->
 
-There's a photograph of a boulevard in Paris that Louis Daguerre took from his window around 1838. It's a clear day, the street is wide, there are trees and houses, and nobody is there. It must have been full of carriages and people. But the exposure took minutes, and whoever moved left no trace.
-
-Only at a corner on the lower left stands a man with one leg raised. He's probably having his boots cleaned, and so he held still. He's thought to be the first person who was ever photographed.
-
-Reading a large file takes minutes as well, and a computer is a busy street. A checksum is a picture with a long exposure. It's only good if the file held still.
+unipath writes down facts such as sizes, dates and checksums, while other programs may be changing the same files. This chapter shows how it makes sure that they're right, and belong to the same moment.
 
 > **The question.** unipath writes down facts about disks and files that other programs are using. How does it know that a fact is right, and that all of them are about the same moment?
 
 ## Before and after
+
+In a photograph of a boulevard in Paris that Louis Daguerre took around 1838, the street is empty on a clear day. It must have been full of carriages. But the exposure took minutes, and whoever moved left no trace. Only a man on a corner, who was probably having his boots cleaned, held still. Reading a large file takes minutes as well, and a computer is a busy street. A checksum is a picture with a long exposure. It's only good if the file held still.
 
 `hash_file` in `resolve/common.py` guards its picture in a simple way. It looks at the file before and after:
 

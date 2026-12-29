@@ -2,11 +2,7 @@
 
 <!-- files from: computer -->
 
-When HMS *Beagle* left England in 1831, with the young Charles Darwin on board, she carried 22 chronometers. The ship had been sent to measure longitudes around the world, and for that you need to know what time it is at home.
-
-One clock is not enough, since you can't tell whether it's right. With two you know when one of them is wrong, but not which. With 22, some may stop and some may run fast, and you'll still know the time. When the ship came home after almost five years, only 11 were in full working order. The whole chain of measurements, once around the globe, was off by 33 seconds.
-
-unipath has three clocks: one in Go, one in Python and one in Rust.
+unipath's answer depends on the computer it runs on, which makes it hard to test. This chapter shows how the tests make up a computer, and how the programs in Go, Python and Rust are checked against each other.
 
 > **The question.** How do you test a program whose right answer depends on the computer it runs on? And what do you gain from having written it more than once?
 
@@ -28,6 +24,8 @@ A disk, a partition, what udev knows, and where it's mounted. If somebody report
 It's a model, of course, and it only knows what somebody put in. The first real Windows computer will have surprises, because so far that part has only met models.
 
 ## The same question to two programs
+
+When HMS *Beagle* left England in 1831 to measure longitudes around the world, there were 22 chronometers on board. With one clock, you can't tell whether it's right. With two you know when one of them is wrong, but not which. With 22, some may stop and some may run fast, and you'll still know the time. unipath has three clocks, one for each language.
 
 Go and Python both have `unipath resolve`, and both can be pointed at the same made-up computer. Then you don't need to know the right answer:
 

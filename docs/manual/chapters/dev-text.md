@@ -2,11 +2,7 @@
 
 <!-- files from: computer -->
 
-In April 1996, a man in Scunthorpe, a town in the north of England, wanted to become a customer of America Online. The form wouldn't take his address. A filter was looking for indecent words, and it had found one inside of the name of his town.
-
-The filter wasn't stupid. It was looking for a pattern in the wrong place: in a name, where any sequence of letters can turn up, and none of them means anything. The town of Penistone had the same trouble.
-
-A unipath is full of names that nobody asked us about: files, tensors, disk labels. In between are a few characters that do mean something. The code that keeps the two apart is only about three hundred lines long. It's also the code in which most programs of this kind have had their worst bugs.
+This chapter is about the code that writes any name into a unipath and gets exactly the same name out again. It's only about three hundred lines long, and mistakes in it are security holes.
 
 > **The question.** A name can contain anything. How do you write it into a notation that has special characters, and get exactly the same name out again?
 
@@ -26,6 +22,8 @@ Reading a step is a series of cuts. Their order is the whole secret:
 In `parse.py`, `_decode` is called for each name, each key and each value, after the last cut. It's never called for a whole step. If you ever find it further up, that's a bug.
 
 Keys that begin with `~` or a prefix are recognized after decoding. That's right, as `%69s.size` is just another spelling of `is.size`. If it weren't treated the same, somebody could smuggle in a key that one program sees and another one doesn't.
+
+> **Story. The town with the wrong name.** In April 1996, a man in Scunthorpe, a town in the north of England, wanted to become a customer of America Online. The form wouldn't take his address. A filter was looking for indecent words, and it had found one inside of the name of his town. It was looking for a pattern in the wrong place: in a name, where any sequence of letters can turn up, and none of them means anything.
 
 ## Names are bytes
 

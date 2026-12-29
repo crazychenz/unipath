@@ -2,11 +2,7 @@
 
 <!-- files from: computer -->
 
-The best pictures of the first walk on the Moon were never on television. They were recorded on magnetic tape at the stations that received them, along with the telemetry of the flight. What the world watched was a converted copy, a good deal worse.
-
-Decades later, people went looking for those tapes. They searched archives and depots, and followed the paperwork. In 2009 NASA reported how it had ended: the tapes had probably been erased and used again, along with many others, at a time when tape was scarce.
-
-Nobody had decided to destroy the pictures. There were tapes with numbers, and somewhere there was a note about what had been on them, and the two had drifted apart. It's a very ordinary way to lose something. You still have all the parts, and no longer know which is which.
+A unipath is an address for something that's stored on a computer. Unlike a file name, it still says where the thing is when the disk is plugged in somewhere else. This chapter shows what one looks like, and when you'd want it.
 
 > **The question.** You found something in a file. How do you write down where it was, so that it can still be found next year, on another computer, by somebody who can't ask you?
 
@@ -92,6 +88,8 @@ Written in one line, the steps are joined with `#`. After the file system comes 
 Those eight bytes have an address now. It begins at a piece of hardware with a serial number, and it ends at two numbers in a neural network. The program unipath works out the first half, down to the file. The second half is work for a program that understands formats, and pparse does it. The two halves are written in the same way, so that they fit together.
 
 > **Rule.** An address says how to get there from something that everybody can find, one step at a time, and leaves out nothing.
+
+> **Story. The lost tapes.** The best pictures of the first walk on the Moon were never on television. They were recorded on magnetic tape, and what the world watched was a converted copy, a good deal worse. In 2009 NASA reported how the search for those tapes had ended: they had probably been erased and used again. Nobody had decided to destroy the pictures. There were tapes with numbers, and somewhere there was a note about what had been on them, and the two had drifted apart.
 
 ## What it isn't
 

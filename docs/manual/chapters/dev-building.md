@@ -1,10 +1,6 @@
 # Building unipath
 
-On April 26, 1956, a ship called the *Ideal X* left Newark for Houston with 58 metal boxes on her deck. Until then, cargo had been loaded piece by piece, by hand: sacks, barrels, crates, each of a different shape. The boxes were loaded by crane, one every seven minutes, and nobody at the dock needed to know what was in them.
-
-Software has the same trouble with docks. A program that builds on the computer of its author needs just the right compiler, and your computer has another one. So the Go version of unipath is built inside a box that brings its own.
-
-The other two versions travel lighter. One of them doesn't need to be built at all.
+unipath exists three times: in Go, in Python and in Rust. This chapter builds each of them, and shows how to find out which version you're running.
 
 > **The question.** unipath exists in Go, Python and Rust. How do you build each of them, and how do you know which version you're running afterwards?
 
@@ -46,6 +42,8 @@ In `dist` there's now a wheel of about 50 KB and an archive with the source. The
 **A file that must not exist.** The package lives in `thirdparty`, a folder that it shares with pparse and yannt. For Python, a folder can belong to several packages only if none of them puts an `__init__.py` into it. If your editor offers to create one there, decline. pparse and yannt would vanish from every program that uses them together with unipath, and a test makes sure that you notice.
 
 ## Go: in a box
+
+A program that builds on the computer of its author needs just the right compiler, and your computer has another one. So the Go version is built inside a container that brings its own.
 
 In the folder `golang`:
 

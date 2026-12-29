@@ -3,11 +3,7 @@
 <!-- files from: computer -->
 <!-- files from: keys -->
 
-In 1985, the Getty Museum in California bought a Greek statue of a young man, more than 2,500 years old, or perhaps not. It came with papers that told its history. One was a letter from 1952, by a respected scholar.
-
-The letter had an address on it, with a postal code. When somebody checked, that code turned out to be from 1972. A letter of 1955 named a bank account that was only opened in 1963. The papers were forged. What that says about the statue is still being discussed, and the museum's catalog gives both possibilities: about 530 BC, or modern forgery.
-
-What gave the letters away weren't the important statements in them. It was small print that nobody had thought about, and that could be compared with something else. The recipes in this chapter are about small print: what to write down while it costs you nothing, so that you can compare it later.
+This chapter is a collection of things to do with unipaths: record what you tested, find copies, list an archive, quote a finding, and say where evidence came from.
 
 > **The question.** What can you do with a unipath that you can't do with a file name?
 
@@ -147,6 +143,8 @@ ns+iso9660:/letter.txt?is.inode=3450336&is.mtime=1764323998
 The chain goes through the image file. If there are three images of the same disk, from March, June and September, the three letters in them have three addresses.
 
 Write down hints as well, even if they prove nothing. Serial numbers, disk labels and dates are the small print. You don't know today which of them will matter.
+
+> **Story. The postal code.** In 1985, the Getty Museum in California bought a Greek statue of a young man, more than 2,500 years old, or perhaps not. It came with papers. One was a letter from 1952 by a respected scholar, with a postal code in the address that turned out to be from 1972. Another, of 1955, named a bank account that was only opened in 1963. What gave the letters away was small print that nobody had thought about, and that could be compared with something else. The museum's catalog says: about 530 BC, or modern forgery.
 
 ## Send an address without sending a key
 

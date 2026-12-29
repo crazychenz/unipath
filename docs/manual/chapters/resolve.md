@@ -2,11 +2,7 @@
 
 <!-- files from: computer -->
 
-In 1972, a space probe called Pioneer 10 left for Jupiter, and after that for nowhere in particular. In case anybody should ever find it, it carries a small gold-colored plaque with an address. How do you write the address of the Sun for somebody who's never heard of it?
-
-Frank Drake drew fourteen lines from one point, one for each of fourteen pulsars. Pulsars are stars that blink, each at its own steady rate, and the rates were written along the lines. Whoever finds enough of these stars can work out where the lines meet. Fourteen are more than you need, on purpose. Some of them might not be visible from where the finder is.
-
-`unipath resolve` does the same for a file. It looks for whatever stays put and can be recognized, and writes down more than it needs.
+`unipath resolve` takes a file on a running computer and prints its unipath. This chapter shows where it gets what it knows, the options, and what it does when something can't be found out.
 
 > **The question.** You have a file on a running computer. What does unipath find out about it, where does it get that, and what does it do when it can't?
 
@@ -40,6 +36,8 @@ The script only picks out three columns. The first is what was learned, and the 
 | `read` | the file's own bytes |
 
 All of these are files and simple questions. unipath doesn't start any other program. It also doesn't need to be root. As root it may learn a bit more, since a normal user can't read the disk directly.
+
+It writes down more than it needs, on purpose. The space probe Pioneer 10 carries a plaque with the address of the Sun, for somebody who's never heard of it: fourteen lines from one point, one for each of fourteen pulsars, stars that blink at a steady rate. A few of them would do to work out where the lines meet. But some might not be visible from where the finder is.
 
 `--json` also has the chain itself, in both forms, and the actual path if you gave it a link.
 

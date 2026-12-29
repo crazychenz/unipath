@@ -1,10 +1,6 @@
 # A map of unipath's code
 
-For 130 years, a kilogram was a thing: a cylinder of metal in a vault near Paris. Copies were made, and countries took them home. Every few decades some of the copies came back and were compared with the original. Around 1990 the numbers didn't agree any more. Over a century, original and copies had drifted apart by some fifty millionths of a gram.
-
-Which one had changed? There was no way to tell. The one in the vault was the kilogram by definition, so by definition it was the others. Since 2019, a kilogram is no longer a thing. It's defined by a constant of nature, which anybody can check who has the equipment.
-
-unipath exists three times: in Go, in Python and in Rust. Sooner or later two of them will disagree. It helps to know beforehand which one is right.
+This chapter is a map of unipath's source code: what's in the three programs in Go, Python and Rust, what's missing where, and which document has the last word when they disagree.
 
 > **The question.** What's where, what's missing where, and who decides when two programs don't agree?
 
@@ -22,6 +18,8 @@ docs/manual/     the unipath manual
 ```
 
 The answer to the question is the first line. The grammar decides, and not a program. If a program does something else, the program is wrong, or the grammar is, and then it's the grammar that has to be changed first. The examples in `testdata` turn as much of it as possible into something that a test can check.
+
+> **Story. The thing in the vault.** For 130 years, a kilogram was a cylinder of metal in a vault near Paris, and countries had copies of it. Around 1990 the original and the copies had drifted apart by some fifty millionths of a gram. Which one had changed? There was no way to tell. The one in the vault was the kilogram by definition, so by definition it was the others. Since 2019, a kilogram is defined by a constant of nature, which anybody can check who has the equipment.
 
 ## Three programs
 

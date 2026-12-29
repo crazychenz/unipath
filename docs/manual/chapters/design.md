@@ -1,16 +1,8 @@
 # The design of unipath
 
-At the end of the nineties, the file manager of the KDE desktop could do a neat trick. You gave it this address, which is from its documentation:
+This chapter gives the reasons for the notation: why every step has a type, why `#` separates them, and why names, evidence and time are treated as they are.
 
-```text
-file:/tmp/kde.tgz#tar:/kfm.rpm#rpm:/doc/index.html
-```
-
-It opened a compressed archive, found a software package in it, opened that too, and showed you a page of its manual. Nothing had to be unpacked first. It was a lovely idea, and KDE has since moved on to another notation.
-
-It had a weak spot, and the same page of documentation shows it. In a web address, a `#` already means something: a place on the page, as in `index.html#section`. So the last `#` of a chain could be a step or a place, and a program had to guess. A good idea was living in somebody else's syntax, and it was only a guest there.
-
-> **The question.** If you were to do it again, for everything from a disk to a tensor, which decisions would you have to get right?
+> **The question.** If one notation has to name everything from a disk to a tensor, which decisions do you have to get right?
 
 ## Steps with a type
 
@@ -34,6 +26,14 @@ A chain begins with something that stands by itself: a physical device, a remote
 A chain without a real beginning is called **partial**. It can still be useful, but it isn't an address, and a tool has to say so.
 
 ## The hash sign, all of it
+
+At the end of the nineties, the file manager of the KDE desktop understood this address, which is from its documentation:
+
+```text
+file:/tmp/kde.tgz#tar:/kfm.rpm#rpm:/doc/index.html
+```
+
+It opened a compressed archive, found a software package in it, opened that too, and showed you a page of its manual. It was a lovely idea with a weak spot, and KDE has since moved on to another notation. In a web address, a `#` already means something: a place on the page, as in `index.html#section`. So the last `#` of a chain could be a step or a place, and a program had to guess.
 
 Unipath uses the same `#` as KDE did. The difference is that it uses it up. Within a unipath, a bare `#` is always the end of a step, and there's no such thing as a place on the page. A `#` in a name is `%23`. There's nothing left to guess.
 

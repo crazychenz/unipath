@@ -2,13 +2,13 @@
 
 <!-- files from: computer -->
 
-On November 14, 1889, the reporter Nellie Bly left New Jersey on a steamer, to find out whether one could go around the world in less than the eighty days of Jules Verne's novel. She wasn't an explorer. All the steamers and trains she took would have gone without her. Her job was to change from one to the next without missing any. After 72 days, 6 hours and 11 minutes she was back.
-
-`unipath resolve` travels in the same way. The mount table, the device tree and the file system are all there, and each knows one stretch of the way. The program's work is mostly changing trains.
+This chapter follows `unipath resolve` through the program, for one file in a mounted image. At each stop it says which part is at work, in which file it is, and what it promises.
 
 > **The question.** You ask unipath about one file. Which parts of the program have a hand in the answer, and what does each promise to the next?
 
 ## The route
+
+When the reporter Nellie Bly went around the world in 72 days, in 1889, all the steamers and trains would have gone without her. Her job was to change from one to the next without missing any. `unipath resolve` travels in the same way. The mount table, the device tree and the file system are all there, and each knows one stretch of the way.
 
 Let's follow the most interesting of the three letters, the one in the mounted image. This is the route:
 
