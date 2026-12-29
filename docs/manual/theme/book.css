@@ -21,6 +21,7 @@ h2,.h2,.as-h2{font-size:1.38em;margin:1.9em 0 .5em}
 h3,.h3,.as-h3{font-size:1.08em;margin:1.5em 0 .35em}
 h1>.secnum{display:block;font-size:.42em;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--warm);margin:0 0 .7em}
 h1>.secnum::before{content:"Chapter "}
+.part-opener>.secnum::before{content:"Part "}
 .titlepage h1>.secnum::before{content:none}
 p{margin:.75em 0}
 li{margin:.3em 0}

@@ -4,11 +4,12 @@ subtitle: "One address for anything, from the disk down to the last byte"
 version: "0.1 (draft)"
 toc_depth: 2
 number_depth: 1
+number_parts: true
 theme: theme/book.css
 print_theme: theme/print.css
 parts:
   - {id: about, type: md, src: chapters/about.md, numbered: false}
-  - {id: part-unipath, type: md, src: chapters/part-unipath.md, numbered: false}
+  - {id: part-unipath, type: md, src: chapters/part-unipath.md}
   - {id: why, type: md, src: chapters/why.md}
   - {id: reading, type: md, src: chapters/reading.md}
   - {id: keys, type: md, src: chapters/keys.md}
@@ -16,7 +17,7 @@ parts:
   - {id: resolve, type: md, src: chapters/resolve.md}
   - {id: python, type: md, src: chapters/python.md}
   - {id: recipes, type: md, src: chapters/recipes.md}
-  - {id: part-developer, type: md, src: chapters/part-developer.md, numbered: false}
+  - {id: part-developer, type: md, src: chapters/part-developer.md}
   - {id: dev-components, type: md, src: chapters/dev-components.md}
   - {id: dev-code, type: md, src: chapters/dev-code.md}
   - {id: dev-building, type: md, src: chapters/dev-building.md}
