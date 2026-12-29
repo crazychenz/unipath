@@ -60,7 +60,7 @@ def check(chapter):
                     out.append("%s: the listing of %s is not the file" % (chapter.name, m[1]))
                 continue
             for command, _, expected in (part.partition("\n") for part in re.split(r"^\$ ", body, flags=re.M)[1:]):
-                if "unipath-go" in command and not GO.exists():
+                if re.search(r"unipath-go|UNIPATH_GO_BIN|\bgo\.txt", command) and not GO.exists():
                     skipped += 1
                     continue
                 ran += 1
