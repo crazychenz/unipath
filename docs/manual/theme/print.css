@@ -1,0 +1,19 @@
+/* print: a book page, not A4 */
+@page{size:178mm 235mm;margin:22mm 21mm 22mm 23mm;
+  @top-left{font:7.5pt "Inter",sans-serif;color:#6b7078}
+  @top-right{font:7.5pt "Inter",sans-serif;color:#6b7078}
+  @bottom-center{font:8pt "Inter",sans-serif;color:#26282c}}
+html{font-size:10.3pt}
+body{margin:0}
+p{orphans:2;widows:2}
+pre{break-inside:avoid;padding:.7em .8em}
+pre.hexdump,pre.console,pre[class^="code-"]{font-size:7.1pt}
+pre.wide{font-size:6.3pt}
+.hexkey{break-before:avoid}
+.titlepage{height:235mm;padding:70mm 23mm 0;background:#17474d}
+.titlepage .title{font-size:30pt;letter-spacing:-.02em}
+.titlepage .sub{color:#cfe3e2;font-size:13pt;line-height:1.45}
+.titlepage .meta{font-family:var(--sans);color:#a9cbc9}
+.lead-in{break-after:avoid}
+table:has(tbody>tr:nth-child(13)){break-inside:auto}
+tr{break-inside:avoid}

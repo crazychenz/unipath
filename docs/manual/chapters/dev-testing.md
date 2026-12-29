@@ -61,9 +61,9 @@ Is the collection any good? A collection of examples can be tested too. This scr
 
 ```console
 $ python3 mistakes.py
-as it is:                   0 of 424
+as it is:                   0 of 428
 ' stays as it is:          19
-keys aren't sorted:       200
+keys aren't sorted:       202
 ~ is forgotten:            59
 ```
 

@@ -1,0 +1,75 @@
+/* Look of this manual, on top of docpub's own style sheets. Copied from the pparse book: a change there doesn't come here by itself.
+   Marked bytes differ in color AND in underline, so they work in grayscale. */
+:root{
+  --serif:"Vollkorn",Charter,"Source Serif 4","Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+  --sans:"Inter","Helvetica Neue",Arial,sans-serif;
+  --mono:"JetBrains Mono NL","JetBrains Mono","DejaVu Sans Mono",Menlo,Consolas,monospace;
+  --fg:#26282c;--accent:#17474d;--link:#17616b;--muted:#6b7078;--rule:#ddd8cc;--panel:#f7f4ec;
+  --warm:#b4541a;
+  --b1:#cfe0f5;--b2:#cdeae6;--b3:#e9e6df;--b4:#cfeacb;--b5:#f9dfc0;--b6:#e6d9f2;
+  --u1:#2b5ea8;--u2:#1b7a75;--u3:#8a867c;--u4:#35803a;--u5:#b8661a;--u6:#74479c}
+html[data-theme=dark]{
+  --fg:#d9d6ce;--bg:#16181b;--accent:#8fcdd3;--link:#7cc4cf;--muted:#9a9ea6;--rule:#363a40;--panel:#1f2226;--warm:#e89a63;
+  --b1:#22395a;--b2:#17433f;--b3:#34332f;--b4:#22452a;--b5:#553716;--b6:#40305a;
+  --u1:#86b0ea;--u2:#6fcac3;--u3:#a8a498;--u4:#8bd091;--u5:#eeb077;--u6:#c3a1e6}
+
+body{line-height:1.55;font-variant-numeric:lining-nums}
+/* only the web pages have main */
+main{font-size:1.12rem;line-height:1.65;max-width:43em}
+h1,.h1,.as-h1{font-size:2.1em;font-weight:700;letter-spacing:-.015em;margin-bottom:.9em}
+h2,.h2,.as-h2{font-size:1.38em;margin:1.9em 0 .5em}
+h3,.h3,.as-h3{font-size:1.08em;margin:1.5em 0 .35em}
+h1>.secnum{display:block;font-size:.42em;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--warm);margin:0 0 .7em}
+h1>.secnum::before{content:"Chapter "}
+.titlepage h1>.secnum::before{content:none}
+p{margin:.75em 0}
+li{margin:.3em 0}
+
+/* code */
+pre{font:.8em/1.55 var(--mono);background:var(--panel);border:1px solid var(--rule);border-radius:5px;
+  padding:.8em 1em;margin:1.1em 0;white-space:pre-wrap;overflow-wrap:anywhere;font-variant-ligatures:none}
+pre code{font-size:1em}
+pre .long{display:inline-block;padding-left:4ch;text-indent:-4ch}
+.prompt{color:var(--warm);font-weight:700}
+.cmd{font-weight:700}
+.t-k,.t-kn,.t-kc,.t-ow{color:var(--u1);font-weight:700}
+.t-s1,.t-s2,.t-sa{color:var(--u4)}
+.t-c1{color:var(--muted);font-style:italic}
+.t-nt{color:var(--u1)}
+.t-mi,.t-mf{color:var(--u5)}
+
+/* hex dumps */
+pre.hexdump{white-space:pre;overflow-x:auto;margin-bottom:.4em}
+.off{color:var(--muted)}
+.r1,.r2,.r3,.r4,.r5,.r6{padding:.1em 0;border-bottom:.13em solid}
+.r1{background:var(--b1);border-bottom-color:var(--u1)}
+.r2{background:var(--b2);border-bottom-color:var(--u2);border-bottom-style:dashed}
+.r3{background:var(--b3);border-bottom-color:var(--u3);border-bottom-style:dotted}
+.r4{background:var(--b4);border-bottom-color:var(--u4);border-bottom-style:double;border-bottom-width:.2em}
+.r5{background:var(--b5);border-bottom-color:var(--u5)}
+.r6{background:var(--b6);border-bottom-color:var(--u6);border-bottom-style:dashed}
+.hexkey{font:.78em/1.9 var(--sans);color:var(--muted);margin:.2em 0 1.4em}
+.hexkey span{color:var(--fg);padding:.1em .4em}
+
+/* boxes */
+.box{margin:1.5em 0;padding:.7em 1.1em;border-left:4px solid var(--accent);background:var(--panel);break-inside:avoid}
+.box p{margin:.3em 0}
+.box p:first-child>strong:first-child{font:700 .82em var(--sans);letter-spacing:.03em;color:var(--accent)}
+.box-rule{border-left-color:var(--warm);border-left-style:double;border-left-width:7px}
+.box-rule p:first-child>strong:first-child{color:var(--warm)}
+.box-aside{border-left:4px dotted var(--muted);background:none;font-size:.95em}
+.box-aside p:first-child>strong:first-child{color:var(--muted)}
+
+/* tables: rules between rows only */
+table{border-top:2px solid var(--accent);border-bottom:1px solid var(--accent);font-size:.92em;margin:1.3em 0;width:100%}
+th,td{border:0;border-bottom:1px solid var(--rule);padding:.4em .7em;vertical-align:top}
+th{background:none;font:600 .86em var(--sans);color:var(--accent)}
+tr:last-child td{border-bottom:0}
+
+figure{margin:1.5em 0}
+figure p{margin:0}
+figure img{background:#fff;border:1px solid var(--rule);border-radius:5px;padding:.6em;box-sizing:border-box}
+figcaption{font-family:var(--sans);font-size:.8em;margin-top:.6em}
+.part-opener{color:var(--warm)}
+.box-story{border-left:0;border-top:2px solid var(--warm);border-bottom:2px solid var(--warm);background:none;padding:.6em .3em}
+.box-story p:first-child>strong:first-child{color:var(--warm)}

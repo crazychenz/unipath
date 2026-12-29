@@ -177,7 +177,7 @@ file:/a.rar#rar:/b.txt
 
 Build steps with `dev`, `ns`, `dat` and `native`, and join them in a `Chain`. Read text with `parse_chain`. Call `validate` when you need to know whether a chain makes sense, and look at `partial` after resolving a path. Never glue.
 
-So far a file was the end of the road. In the next chapter it's the middle.
+You have all the pieces now. The next chapter is a collection of things to do with them.
 
 ## Try it
 

@@ -19,3 +19,11 @@ test:
 
 test-go:
     golang/scripts/build.sh test
+
+# The manual (docs/manual), in outputs/manual, with docpub: tools/docpub.sh says where that is looked for. TARGETS=pdf,web,epub,llms chooses formats.
+docs:
+    tools/docpub.sh build --manifest docs/manual/manifest.yml --out outputs/manual --targets "${TARGETS:-pdf,web,epub}"
+
+# Runs the commands in the manual and compares what they print.
+check-docs *chapters:
+    docs/manual/check_examples.py {{chapters}}

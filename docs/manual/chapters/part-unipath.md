@@ -6,4 +6,4 @@ Every program that looks at files has this problem sooner or later. It finds som
 covers the middle of the way. It leaves out the disk at one end, and whatever is inside the file at the other.
 
 This part is about a way to write down all of it, in one line, so that a person can read it and a program can follow it. It's called a **unipath**, for *universal path*. You'll learn to read one, to get
-one for any file, to carry it on into the file with pparse, and to use it for things that a file name can't do.
+one for any file, and to use it for things that a file name can't do.

@@ -102,13 +102,13 @@ file:/stick/old.tar#ns+tar:/notes.txt?id.occurrence=2&is.size=11
 Now both versions can be looked at, without unpacking anything:
 
 ```console
-$ pparse get 'stick/old.tar#ns+tar:/notes.txt?id.occurrence=1' --bytes
+$ tar -xOf stick/old.tar --occurrence=1 notes.txt
 first try
-$ pparse get 'stick/old.tar#ns+tar:/notes.txt' --bytes
+$ tar -xOf stick/old.tar --occurrence=2 notes.txt
 second try
 ```
 
-If you don't say which, you get the last, as if you had unpacked it.
+The number in the address is the one that `tar` wants to hear. If an address doesn't say which, the last is meant, since that's the one you'd be left with after unpacking.
 
 ## Quote a finding so that it can be checked
 
@@ -124,14 +124,15 @@ Seen:   00 00 00 3f 00 00 80 be
 
 The two ways to say the place are not a luxury. The name relies on what the file's header says, and the header may be exactly what's wrong. If the two lead to different bytes, that's a finding of its own.
 
-For your reader's command line, put it all in one:
+Your reader can look at both with what every Linux has, the checksum first and then the eight bytes from 140 on:
 
 ```console
-$ sum=$(sha256sum < home/models/bias.safetensors | cut -c1-64); pparse get "home/models/bias.safetensors#dat:/?is.hash=sha256:$sum#dat+slice:/?offset=140&length=8" --bytes | xxd
+$ f=home/models/bias.safetensors; sha256sum < $f | cut -c1-16; tail -c +141 $f | head -c 8 | xxd
+cbb5d1a58e88ec30
 00000000: 0000 003f 0000 8001                      ...?....
 ```
 
-(The last byte is `01` and not `be`, because `tamper.py` was here.)
+(The checksum isn't the one above, and the last byte is `01` and not `be`: `tamper.py` was here. Programs that follow unipaths, such as pparse, compare the checksum by themselves.)
 
 ## Say where evidence came from
 

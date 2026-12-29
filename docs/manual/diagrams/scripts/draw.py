@@ -1,17 +1,13 @@
 #!/usr/bin/env python3
-"""Draws the pictures of this manual: python3 draw.py [--yannt DIR] [NAME ...]
+"""Draws the pictures of this manual: python3 draw.py [NAME ...]
 
-The look is that of the pparse and yannt books, and so are the helpers: rpkit.py in the yannt repository, which is
-looked for beside this one. The pictures themselves are kept, so this is only needed to change them."""
+The helpers are kit.py and rpkit.py beside this file. The pictures themselves are kept, so this is only needed to change them."""
 import sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 MANUAL = HERE.parents[1]
-args = sys.argv[1:]
-YANNT = Path(args[1]).resolve() if args[:1] == ["--yannt"] else MANUAL.parents[2] / "yannt"
-names = args[2:] if args[:1] == ["--yannt"] else args
-sys.path.insert(0, str(YANNT / "docs/notes/rust-plans/diagrams/scripts"))
+names = sys.argv[1:]
 from rpkit import *  # noqa: E402,F403
 
 OUT = MANUAL / "diagrams"
@@ -128,40 +124,6 @@ def p_keys(sh, ar, lb, co):
         box(sh, lb, x, 430, 252, 70, kind, title, [row], top=30)
         note(lb, *{40: (138, 378, why), 354: (490, 392, why), 668: (738, 392, why)}[x])
     closing(lb, 538, "hint. keys and cred. keys are never asked.")
-
-
-@picture("handover", 500, "Two programs, one address", "The way from the disk to two numbers of a neural network.",
-         "Ten steps. The first six, from the SSD to the archive file and its checksum, come from unipath resolve. The last four, gzip, "
-         "tar, zip and safetensors, are followed by pparse, which starts at the file.")
-def p_handover(sh, ar, lb, co):
-    box(sh, lb, 40, 100, 420, 340, "band")
-    box(sh, lb, 500, 100, 420, 340, "band")
-    lb.append(text(60, 130, "unipath resolve", size=18, weight="bold", anchor="start"))
-    note(lb, 440, 130, "asks the computer", "end")
-    lb.append(text(520, 130, "pparse get", size=18, weight="bold", anchor="start"))
-    note(lb, 900, 130, "reads the file", "end")
-    left = [("raw", "dev+nvme", "the SSD"), ("raw", "dev+gpt", "its partition"), ("raw", "dev+luks", "decrypted"), ("raw", "dev+lvm", "the volume"),
-            ("machine", "ns+ext4", "delivery.tar.gz")]
-    for i, (kind, a, b) in enumerate(left):
-        y = 148 + i * 42
-        fill, stroke, _ = KINDS[kind]
-        sh.append(rect(60, y, 380, 34, fill, stroke, rx=6))
-        lb.append(mono(74, y + 23, a, size=15, fill=INK, anchor="start"))
-        note(lb, 426, y + 22, b, "end", size=15)
-    sh.append(rect(60, 372, 380, 50, OK_FILL, OK_STROKE, rx=6))
-    lb.append(mono(74, 402, "dat", size=15, fill=INK, anchor="start"))
-    note(lb, 426, 402, "303 bytes, with their checksum", "end", size=15)
-    for i, (kind, a, b) in enumerate([("ok", "dat+gzip", "unpacked"), ("machine", "ns+tar", "release.zip"), ("machine", "ns+zip", "model.safetensors"),
-                                      ("machine", "ns+safetensors", "bias, 8 bytes")]):
-        y = 372 - i * 56
-        fill, stroke, _ = KINDS[kind]
-        sh.append(rect(520, y, 380, 50, fill, stroke, rx=6))
-        lb.append(mono(534, y + 30, a, size=15, fill=INK, anchor="start"))
-        note(lb, 886, y + 30, b, "end", size=15)
-    go(ar, 442, 397, 516, 397)
-    ar.append(arrow(30, 150, 30, 420, stroke=INK_SOFT))
-    ar.append(arrow(930, 420, 930, 206, stroke=INK_SOFT))
-    closing(lb, 476, "The file is where they meet, and the checksum says that it\u2019s the same one.")
 
 
 @picture("tour", 650, "One request", "Six stops. Text is only made at the last.",

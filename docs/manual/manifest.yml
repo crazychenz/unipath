@@ -4,8 +4,8 @@ subtitle: "One address for anything, from the disk down to the last byte"
 version: "0.1 (draft)"
 toc_depth: 2
 number_depth: 1
-theme: ../../../pparse/docs/manual-next/theme/book.css
-print_theme: ../../../pparse/docs/manual-next/theme/print.css
+theme: theme/book.css
+print_theme: theme/print.css
 parts:
   - {id: about, type: md, src: chapters/about.md, numbered: false}
   - {id: part-unipath, type: md, src: chapters/part-unipath.md, numbered: false}
@@ -15,7 +15,6 @@ parts:
   - {id: design, type: md, src: chapters/design.md}
   - {id: resolve, type: md, src: chapters/resolve.md}
   - {id: python, type: md, src: chapters/python.md}
-  - {id: with-pparse, type: md, src: chapters/pparse.md}
   - {id: recipes, type: md, src: chapters/recipes.md}
   - {id: part-developer, type: md, src: chapters/part-developer.md, numbered: false}
   - {id: dev-components, type: md, src: chapters/dev-components.md}

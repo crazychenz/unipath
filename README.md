@@ -308,6 +308,11 @@ dat+gpg:/?cred.keyid=9F2C4A1E
 - **Dynamic defaults:** symbolic values (`last`, `latest`) in canonical form. Comparing a symbolic value with a bound one would give *unknown* until resolved. Not supported for now.
 - **Tape driver:** `dev` to `ns`, with file marks as the namespace keys and the usual implicit select to `dat`, so no model change is expected. Check whether duplicate or overwritten files can reuse `id.occurrence`.
 
+## The manual
+
+[docs/manual](docs/manual/README.md) is a book about unipaths. `./do docs` builds it into `outputs/manual`. It needs Docker or Podman, and the program
+[docpub](https://github.com/third-party-dev/docpub) in the `PATH` or in the variable `DOCPUB`; if that's missing, the command says how to get it. No other repository is needed.
+
 ## Releasing
 
 One workflow, [.github/workflows/build-release.yml](.github/workflows/build-release.yml), builds the Go binaries ([golang/](golang/README.md)) and the Python wheel and sdist ([python/](python/README.md)).
