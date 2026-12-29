@@ -1540,6 +1540,8 @@ def main():
     )
 
     args = parser.parse_args()
+    if '--' in args.args:  # it may stand between a recipe's arguments, and is not one
+        args.args.remove('--')
 
     # Find justfile
     if args.justfile:

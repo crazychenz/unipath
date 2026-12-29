@@ -337,25 +337,8 @@ Version rule: the tag or branch name must be `v<version>`, and all three impleme
 | [python/src/thirdparty/unipath/_version.py](python/src/thirdparty/unipath/_version.py) | `0.2.0rc1` (PEP 440 has no hyphen) |
 | [rust/Cargo.toml](rust/Cargo.toml) (and `Cargo.lock`, which `cargo` writes) | `0.2.0-rc1` |
 
-Release steps:
-
-```sh
-# 1. Set the three versions and commit.
-echo 0.2.0 > golang/cmd/unipath/VERSION
-sed -i 's/^__version__ = .*/__version__ = "0.2.0"/' python/src/thirdparty/unipath/_version.py
-sed -i '0,/^version = .*/s//version = "0.2.0"/' rust/Cargo.toml && (cd rust && cargo update --offline --workspace)
-git commit -am "Release 0.2.0"
-
-# 2. (Optional) dry run: build everything without releasing, then download the artifacts from the Actions run.
-git push origin main:publish
-
-# 3. Tag the release and push the tag. This builds, tests and publishes the release.
-git tag v0.2.0
-git push origin v0.2.0
-
-# Keep main in step with what was released.
-git push origin main
-```
+The steps of a release are in the manual, in the chapter ["Releasing unipath"](docs/manual/chapters/dev-releasing.md), section "The ten steps" (`docs/manual/chapters/dev-releasing.md`).
+`./do bump-version major|minor|patch|VERSION [--dry-run]` sets the version in all files. It knows no pre-releases such as `0.2.0-rc1`: write those by hand.
 
 Notes:
 

@@ -25,5 +25,6 @@ parts:
   - {id: dev-text, type: md, src: chapters/dev-text.md}
   - {id: dev-facts, type: md, src: chapters/dev-facts.md}
   - {id: dev-testing, type: md, src: chapters/dev-testing.md}
+  - {id: dev-releasing, type: md, src: chapters/dev-releasing.md}
 info:
   - {name: unipath, include: all}
