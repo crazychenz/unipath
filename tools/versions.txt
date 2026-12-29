@@ -1,0 +1,6 @@
+# The files that have the version of this repository, for tools/bump_version.py; for a Cargo.lock with the crate.
+# .github/scripts/check-version.sh checks them before a release.
+golang/cmd/unipath/VERSION
+python/src/thirdparty/unipath/_version.py
+rust/Cargo.toml
+rust/Cargo.lock unipath

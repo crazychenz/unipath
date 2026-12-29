@@ -1535,7 +1535,7 @@ def main():
 
     parser.add_argument(
         'args',
-        nargs='*',
+        nargs=argparse.REMAINDER,  # options, too: they are the recipe's
         help='Recipe arguments'
     )
 

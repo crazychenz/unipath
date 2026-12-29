@@ -27,3 +27,7 @@ docs:
 # Runs the commands in the manual and compares what they print.
 check-docs *chapters:
     docs/manual/check_examples.py {{chapters}}
+
+# The version in every file that has it (tools/versions.txt): major, minor, patch or a version, with --dry-run to only look.
+bump-version *args:
+    @python3 tools/bump_version.py {{args}}
