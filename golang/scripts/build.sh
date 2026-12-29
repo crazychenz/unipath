@@ -15,7 +15,8 @@ dgo=scripts/dgo
 # it can never be mistaken for the release.
 base="$(tr -d '[:space:]' < cmd/unipath/VERSION)"
 version="$base"
-if ! git describe --exact-match --tags --match "v${base}" HEAD >/dev/null 2>&1 || [ -n "$(git status --porcelain -- . 2>/dev/null)" ]; then
+# RELEASE=1 says that this commit gets the tag once everything is built (../tools/package.sh).
+if { [ -z "${RELEASE:-}" ] && ! git describe --exact-match --tags --match "v${base}" HEAD >/dev/null 2>&1; } || [ -n "$(git status --porcelain -- . 2>/dev/null)" ]; then
   version="${base}+$(git rev-parse --short HEAD 2>/dev/null || echo unknown)"
   [ -n "$(git status --porcelain -- . 2>/dev/null)" ] && version="${version}.dirty"
 fi

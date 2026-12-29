@@ -1,0 +1,6 @@
+# What is built here, for tools/show_built.py: files | what it is | what it is made from
+golang/dist/unipath-* | the program in Go | golang
+rust/target/release/unipath | the program in Rust | rust
+outputs/manual/book.pdf | the manual | docs/manual
+outputs/manual/book.epub | the manual | docs/manual
+outputs/manual/web/index.html | the manual | docs/manual

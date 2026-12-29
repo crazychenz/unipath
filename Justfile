@@ -31,3 +31,11 @@ check-docs *chapters:
 # The version in every file that has it (tools/versions.txt): major, minor, patch or a version, with --dry-run to only look.
 bump-version *args:
     @python3 tools/bump_version.py {{args}}
+
+# What is given away, in dist/ (or DIST): the programs in Go, the wheel, the source distribution, and the manual (MANUAL=no: without it).
+package:
+    ./tools/package.sh
+
+# What was built and is not in dist/: where it is, how old, and whether its source is newer. Builds nothing; --missing shows the rest, too.
+show-built *args:
+    @python3 tools/show_built.py {{args}}
