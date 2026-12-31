@@ -1,7 +1,6 @@
-"""Differential test: the Go and Python tools must print the same thing.
+"""Differential test: Go, Python and Rust resolve the same fixture paths.
 
-Opt-in: set UNIPATH_GO_BIN to a Go `unipath` binary (the repository has prebuilt ones in
-golang/dist/). Both tools run with --sysroot over the same generated fake /proc, /sys and
+Set UNIPATH_GO_BIN and/or UNIPATH_RUST_BIN to compiled tools. They run with --sysroot over the same generated fake /proc, /sys and
 /run tree and the same temporary target files, and their stdout and exit status are
 compared. Wording of diagnostics on stderr is not compared.
 """
@@ -14,20 +13,21 @@ import unittest
 
 from tests.fixtures import FakeSystem, TempDirCase, gpt_disk, guid
 
-GO_BIN = os.environ.get("UNIPATH_GO_BIN", "")
+BINARIES = [os.environ.get(name, "") for name in ("UNIPATH_GO_BIN", "UNIPATH_RUST_BIN")]
+BINARIES = [path for path in BINARIES if os.path.isfile(path)]
 NVME_SYS = "sys/devices/pci0000:00/0000:00:1d.0/0000:3d:00.0/nvme/nvme0/nvme0n1"
 SRC = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "src")
 
 
-@unittest.skipUnless(GO_BIN and os.path.exists(GO_BIN), "set UNIPATH_GO_BIN to a Go unipath binary")
-class GoParityTest(TempDirCase):
+@unittest.skipUnless(BINARIES, "set UNIPATH_GO_BIN or UNIPATH_RUST_BIN")
+class ResolverParityTest(TempDirCase):
     def setUp(self):
         self.fake = FakeSystem(self.make_dir())
         self.files = self.make_dir()
         self.target = self.write_file(self.files, "a.txt", "hello")
         self.write_file(self.files, "empty", "")
 
-    def run_both(self, *args, paths=None):
+    def run_resolvers(self, *args, paths=None):
         paths = paths or [self.target]
         self.fake.env()  # writes mountinfo
         for name, image in self.fake.disks.items():
@@ -35,16 +35,18 @@ class GoParityTest(TempDirCase):
             with open(os.path.join(self.fake.root, "dev", name), "wb") as handle:
                 handle.write(image)
         common = ["resolve", "--sysroot", self.fake.root, *args, *paths]
-        go = subprocess.run([GO_BIN, *common], capture_output=True, text=True)
         env = dict(os.environ, PYTHONPATH=SRC)
         py = subprocess.run(
             [sys.executable, "-m", "thirdparty.unipath", *common], capture_output=True, text=True, env=env
         )
-        self.assertEqual(py.returncode, go.returncode, (py.stderr, go.stderr))
-        if "--json" in args:
-            self.assertEqual(self.without_wording(py.stdout), self.without_wording(go.stdout))
-        else:
-            self.assertEqual(py.stdout, go.stdout)
+        for binary in BINARIES:
+            with self.subTest(binary=binary, args=args):
+                result = subprocess.run([binary, *common], capture_output=True, text=True)
+                self.assertEqual(py.returncode, result.returncode, (py.stderr, result.stderr))
+                if "--json" in args:
+                    self.assertEqual(self.without_wording(py.stdout), self.without_wording(result.stdout))
+                else:
+                    self.assertEqual(py.stdout, result.stdout)
         return py.stdout
 
     @staticmethod
@@ -66,7 +68,7 @@ class GoParityTest(TempDirCase):
             ("--hash", "md5,crc32,sha512"),
             ("-P",),
         ):
-            self.run_both(*args)
+            self.run_resolvers(*args)
 
     def add_nvme(self):
         self.fake.node(
@@ -90,12 +92,34 @@ class GoParityTest(TempDirCase):
         self.fake.file(NVME_SYS + "/size", "8192")
         self.fake.mount(259, 2, "/", self.files, "ext4", "/dev/nvme0n1p2")
         self.fake.udev(259, 2, {"ID_PART_ENTRY_SCHEME": "gpt"})
-        self.run_both()  # unreadable: keeps id.index only
+        self.run_resolvers()  # unreadable: keeps id.index only
         self.fake.disks["nvme0n1"] = gpt_disk(512, 8192, guid(7, 7, 7), 128, [
             (guid(1, 1, 1), guid(0x11111111, 1, 1, bytes([1])), 100, 1000, "a"),
             (guid(1, 1, 1), guid(0x5E2A9A6C, 0x1F08, 0x4B7D, bytes([0x8C, 0x41, 0x0D, 0x52, 0xAA, 0x77, 0xF1, 0x9B])), 2048, 4000, "b"),
         ])  # fmt: skip
-        self.run_both()
+        self.run_resolvers()
+
+    def test_gpt_backup_and_raw_mbr(self):
+        self.add_nvme()
+        self.fake.file(NVME_SYS + "/size", "4096")
+        self.fake.mount(259, 2, "/", self.files, "ext4", "/dev/nvme0n1p2")
+        self.fake.disks["nvme0n1"] = gpt_disk(
+            512, 4096, guid(7, 7, 7), 128,
+            [(guid(1, 1, 1), guid(2, 2, 2), 2048, 3000, "volume")],
+            corrupt_primary_entries=True,
+        )
+        self.run_resolvers("--json")
+        from tests.fixtures import mbr_sector
+        self.fake.disks["nvme0n1"] = mbr_sector(0x0A1B2C3D, [(0x83, 2048, 1000)])
+        self.run_resolvers("--json")
+
+    def test_bind_mount_raw_names_and_last_tie(self):
+        self.fake.mount(0, 50, "/", self.files, "tmpfs", "tmpfs")
+        self.fake.mount(0, 52, "/export\\040subdir", self.files, "nfs4", "host:/data")
+        path = os.fsencode(self.files) + b"/file-\xff"
+        with open(path, "wb") as handle:
+            handle.write(b"fixture")
+        self.run_resolvers("--json", "--no-hash", paths=[os.fsdecode(path)])
 
     def test_mbr_on_sata_and_usb(self):
         sys = "sys/devices/pci0000:00/0000:00:17.0/ata1/host0/target0:0:0/0:0:0:0/block/sda"
@@ -148,25 +172,25 @@ class GoParityTest(TempDirCase):
     def test_tmpfs_network_and_special_names(self):
         self.fake.mount(0, 50, "/", self.files, "tmpfs", "tmpfs")
         weird = self.write_file(self.files, "we ird#name'?.txt", "x")
-        self.run_both(paths=[self.target, self.files, weird, os.path.join(self.files, "nope")])
-        self.run_both("--json", paths=[self.target, os.path.join(self.files, "nope")])
-        self.run_both("--strict")
+        self.run_resolvers(paths=[self.target, self.files, weird, os.path.join(self.files, "nope")])
+        self.run_resolvers("--json", paths=[self.target, os.path.join(self.files, "nope")])
+        self.run_resolvers("--strict")
         self.fake.mounts.clear()
         self.fake.mount(
             0, 60, "/", self.files, "cifs", "//fileserver/share", "rw,username=bob,password=SECRET"
         )
-        self.run_both()
+        self.run_resolvers()
         self.fake.mounts.clear()
         self.fake.mount(0, 61, "/", self.files, "nfs4", "nas.example.com:/export/data")
-        self.run_both()
+        self.run_resolvers()
 
     def test_directory_empty_file_and_symlink(self):
         link = os.path.join(self.files, "link")
         os.symlink("a.txt", link)
         self.fake.mount(0, 50, "/", self.files, "tmpfs", "tmpfs")
-        self.run_both("--json", paths=[self.files, os.path.join(self.files, "empty"), link])
-        self.run_both("--no-follow", "--lines", paths=[link])
-        self.run_both("--max-bytes", "3")
+        self.run_resolvers("--json", paths=[self.files, os.path.join(self.files, "empty"), link])
+        self.run_resolvers("--no-follow", "--lines", paths=[link])
+        self.run_resolvers("--max-bytes", "3")
 
 
 if __name__ == "__main__":

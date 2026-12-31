@@ -4,7 +4,31 @@ version = "0.1.1"
 edition = "2024"
 description = "Universal path grammar: parse, model and format (no_std + alloc)"
 
+[features]
+default = []
+resolve = ["dep:crc32fast", "dep:libc", "dep:md-5", "dep:sha1", "dep:sha2", "dep:windows-sys"]
+json = ["dep:serde_json"]
+cli = ["resolve", "json"]
+
 [dependencies]
+crc32fast = { version = "1.5", optional = true }
+md-5 = { version = "0.11", optional = true }
+sha1 = { version = "0.11", optional = true }
+sha2 = { version = "0.11", optional = true }
+serde_json = { version = "1", optional = true }
+
+[target.'cfg(unix)'.dependencies]
+libc = { version = "0.2", optional = true }
+
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "0.61", optional = true, features = [
+    "Win32_Foundation", "Win32_Security", "Win32_Storage_FileSystem", "Win32_System_IO",
+] }
+
+[[bin]]
+name = "unipath"
+path = "src/bin/unipath.rs"
+required-features = ["cli"]
 
 [profile.release]
 opt-level = "z"

@@ -51,7 +51,7 @@ $ cmp python.txt go.txt && wc -l < go.txt
 
 ## Examples that everybody shares
 
-Rust has no `resolve`, so it needs another meeting point. `testdata/corpus.json` has several hundred steps, and for each the canonical and the brief form. The text was written by the Go program, and the others have to arrive at the same.
+Set `UNIPATH_RUST_BIN` to the Rust executable to include it in the resolver comparison. The grammar also has cases that do not need a host probe. `testdata/corpus.json` has several hundred steps, and for each the canonical and the brief form. The text was written by the Go program, and the others have to arrive at the same.
 
 *But then you're only testing whether they agree with Go?* Yes, and it's worth being clear about that. If Go is wrong, everybody is wrong together. That's why the examples in the grammar are tested as well. They were written by people who thought about what the right answer is.
 

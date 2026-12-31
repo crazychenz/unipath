@@ -2,7 +2,7 @@
 
 Status as of 2026-12-02. Everything below was settled in discussion. Ideas not yet adopted are under **Potential future features** at the end.
 
-Implementations live in subfolders: [golang/](golang/README.md) holds the Go `unipath` command-line tool that produces these paths (usage: [golang/docs/unipath.md](golang/docs/unipath.md)); [python/](python/README.md) holds a pure-Python library and `unipath` command (package `thirdparty.unipath`) that builds, parses and resolves unipaths, with the differences from the Go tool in [docs/notes/golang-v-python.md](docs/notes/golang-v-python.md).
+Implementations live in subfolders: [golang/](golang/README.md) holds the Go `unipath` command-line tool that produces these paths (usage: [golang/docs/unipath.md](golang/docs/unipath.md)); [python/](python/README.md) holds a pure-Python library and `unipath` command (package `thirdparty.unipath`) that builds, parses and resolves unipaths, with the differences from the Go tool in [docs/notes/golang-v-python.md](docs/notes/golang-v-python.md). The [Rust crate](rust/README.md) also builds, parses, validates and resolves paths. Its optional host resolver runs in process on Linux and Windows.
 
 ## 1. Model
  

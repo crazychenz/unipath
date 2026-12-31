@@ -79,7 +79,7 @@ The script `scripts/dgo` starts the box. It takes docker, or podman if docker ca
 | `GOCACHE_DIR` | where the two modules from others are kept, so that they're downloaded once |
 | `DGO_ARGS` | more for the container, such as `--network=none` |
 
-## Rust: a part for other programs
+## Rust as a library and a command
 
 In the folder `rust`:
 
@@ -87,7 +87,13 @@ In the folder `rust`:
 cargo test
 ```
 
-There's no command here, only a library. A program that wants it names the folder in its `Cargo.toml`. It has no dependencies, and it doesn't even need an operating system. This builds it for a WebAssembly module that has none:
+The default library has no dependencies. To build the command, enable its `cli` feature.
+
+```text
+cargo build --locked --features cli
+```
+
+This builds `target/debug/unipath` with the Linux or Windows resolver. A program that needs device discovery can enable the `resolve` feature and call the library directly. This command builds the grammar alone for WebAssembly:
 
 ```text
 cargo build --release --target wasm32v1-none

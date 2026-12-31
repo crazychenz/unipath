@@ -1,24 +1,26 @@
 # unipath (Rust)
 
-A `no_std` + `alloc` crate with no dependencies: the unipath model, a parser and a
-formatter for canonical and brief form (see the [grammar](../README.md)). Decoded names,
-authorities, keys and values are bytes, since a path need not be UTF-8. Errors are plain
-codes (`ErrorKind`), not strings.
+The default crate is `no_std` + `alloc` with no dependencies. It builds,
+parses, validates and renders chains in canonical and brief form. Decoded names
+and annotations are bytes. See the [grammar](../README.md).
 
-- `parse_element`, `parse_elements`, `parse_chain`: read canonical or brief strings. The
-  `Registry` supplies driver types for brief spellings (`Registry::standard()` matches the Go
-  tool; `Registry::empty()` knows nothing).
-- `render_element`, `Chain::render`, `Chain::to_strings`: write `Form::Canonical` or `Form::Brief`.
-- `hash`: `is.hash` entries and their brief/expanded forms. `encode`: the percent-encoding sets.
+- Use `build` or `Element::new` to make elements, `Registry::register_with_inputs`
+  to add a driver, and `Chain::validate` to check a chain explicitly.
+- Enable `json` for `parse_json`, which accepts a JSON array of element strings.
+- Enable `resolve` for `unipath::resolve::resolve(path, &Options)`. The
+  resolver uses Linux mount and device metadata or Windows APIs. It returns
+  the chain, whether it is partial, and any diagnostics. Set `no_hash: true`
+  to skip reading file contents. No helper command is required.
+- Enable `cli` to build the `unipath` command.
 
-Not here yet: chain validation, entity identity (UUIDv5), comparison.
-
-## Tests
+From this directory:
 
 ```sh
-cargo test        # in this directory
+cargo build --locked --features cli
+cargo test --locked --all-features
+cargo build --locked --target wasm32v1-none
 ```
 
-`../testdata/corpus.json` is shared with the Go tool: its expected strings were written by the
-Go renderer (`golang/internal/grammar/corpus_test.go`, `UNIPATH_WRITE_CORPUS=1` regenerates
-them), and the Rust test must render the same canonical and brief strings and parse them back.
+The shared corpus checks notation. The Python differential test compares
+resolver output and exit status with the current Go and Rust binaries.
+See [Rust parity](../docs/notes/rust-parity.md) for the scope.

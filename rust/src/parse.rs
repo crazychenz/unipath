@@ -214,3 +214,18 @@ pub fn parse_chain(text: &str, reg: &Registry, strict: bool) -> Result<Chain, Pa
     let parts: Vec<&str> = text.split('#').collect();
     parse_elements(&parts, reg, strict)
 }
+
+/// Failure to decode an array of element strings or parse one of its members.
+#[cfg(feature = "json")]
+#[derive(Debug)]
+pub enum JsonError {
+    Json(serde_json::Error),
+    Path(ParseError),
+}
+
+/// Parse a JSON array of canonical or brief element strings.
+#[cfg(feature = "json")]
+pub fn parse_json(text: &str, registry: &Registry, strict: bool) -> Result<Chain, JsonError> {
+    let items: Vec<String> = serde_json::from_str(text).map_err(JsonError::Json)?;
+    parse_elements(&items, registry, strict).map_err(JsonError::Path)
+}

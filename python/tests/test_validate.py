@@ -86,3 +86,17 @@ class UnknownStepTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class SharedValidationTest(unittest.TestCase):
+    def test_shared_vectors(self):
+        from pathlib import Path
+        from thirdparty.unipath import parse_chain
+
+        vectors = Path(__file__).resolve().parents[2] / "testdata" / "validation.tsv"
+        for line in vectors.read_text(encoding="utf-8").splitlines():
+            expected, path = line.split("\t", 1)
+            with self.subTest(path=path):
+                problems = parse_chain(path, strict=False).validate()
+                actual = "error" if any(p.severity == "error" for p in problems) else "info" if problems else "ok"
+                self.assertEqual(actual, expected)

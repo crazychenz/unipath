@@ -64,6 +64,7 @@ pub trait Rules {
 #[derive(Clone, Debug, Default)]
 pub struct Registry {
     drivers: Vec<Driver>,
+    inputs: Vec<Vec<ElementType>>,
 }
 
 impl Registry {
@@ -76,34 +77,36 @@ impl Registry {
     pub fn standard() -> Self {
         use ElementType::*;
         let mut r = Self::empty();
-        for n in ["nvme", "sata", "scsi", "usb", "virtio", "mmc", "dvdrom", "disk", "loop"] {
+        for n in ["nvme", "sata", "scsi", "usb", "virtio", "mmc", "dvdrom", "disk"] {
             r.register(Driver::new(Dev, n));
         }
-        r.register(Driver::new(Dev, "gpt").family(&["guid", "index"]));
-        r.register(Driver::new(Dev, "mbr").family(&["index"]));
-        r.register(Driver::new(Dev, "luks").family(&["uuid"]));
-        r.register(Driver::new(Dev, "lvm").family(&["uuid", "name"]));
-        r.register(Driver::new(Dev, "md").family(&["uuid"]));
+        let block = &[Dev, Dat];
+        r.register_with_inputs(Driver::new(Dev, "loop"), &[Dat]);
+        r.register_with_inputs(Driver::new(Dev, "gpt").family(&["guid", "index"]), block);
+        r.register_with_inputs(Driver::new(Dev, "mbr").family(&["index"]), block);
+        r.register_with_inputs(Driver::new(Dev, "luks").family(&["uuid"]), block);
+        r.register_with_inputs(Driver::new(Dev, "lvm").family(&["uuid", "name"]), block);
+        r.register_with_inputs(Driver::new(Dev, "md").family(&["uuid"]), block);
         for n in [
             "ext2", "ext3", "ext4", "xfs", "btrfs", "f2fs", "vfat", "exfat", "iso9660", "udf", "squashfs",
             "hfsplus", "jfs", "reiserfs", "bcachefs", "erofs", "refs", "ntfs",
         ] {
-            r.register(Driver::new(Ns, n));
+            r.register_with_inputs(Driver::new(Ns, n), block);
         }
         // Stands for a step that the program that made the chain could not name (README section 2).
-        r.register(Driver::new(Dev, "unknown"));
+        r.register_with_inputs(Driver::new(Dev, "unknown"), block);
         // An archive may have a name twice: the last one is the default, as with a plain GNU tar extract.
         for n in ["zip", "tar"] {
-            r.register(Driver::new(Ns, n).filter("id.occurrence", "last"));
+            r.register_with_inputs(Driver::new(Ns, n).filter("id.occurrence", "last"), block);
         }
-        r.register(Driver::new(Dat, "gzip"));
+        r.register_with_inputs(Driver::new(Dat, "gzip"), &[Dat]);
         // pparse selectors (PPARSE-DRAFT.md): byte ranges, parse-tree nodes, named format parts.
-        r.register(Driver::new(Dat, "slice"));
-        r.register(Driver::new(Ns, "pparse"));
+        r.register_with_inputs(Driver::new(Dat, "slice"), &[Dat]);
+        r.register_with_inputs(Driver::new(Ns, "pparse"), &[Dat]);
         for n in ["safetensors", "gguf", "hdf5", "elf"] {
-            r.register(Driver::new(Ns, n));
+            r.register_with_inputs(Driver::new(Ns, n), &[Dat]);
         }
-        r.register(Driver::new(Ns, "safetensors-index").reference("id.shard"));
+        r.register_with_inputs(Driver::new(Ns, "safetensors-index").reference("id.shard"), &[Dat]);
         for n in ["smb", "nfs", "s3", "https", "ftp", "file"] {
             r.register(Driver::native(n));
         }
@@ -111,11 +114,29 @@ impl Registry {
     }
 
     /// Add a driver, replacing one with the same type and name.
-    pub fn register(&mut self, d: Driver) {
-        match self.drivers.iter_mut().find(|x| x.type_ == d.type_ && x.name == d.name) {
-            Some(x) => *x = d,
-            None => self.drivers.push(d),
+    /// Updates to an existing driver preserve its input rules.
+    pub fn register(&mut self, driver: Driver) {
+        if let Some(index) = self.position(driver.type_, &driver.name) {
+            self.drivers[index] = driver;
+        } else {
+            self.drivers.push(driver);
+            self.inputs.push(Vec::new());
         }
+    }
+
+    /// Register a driver and specify its allowed input types. A root accepts none.
+    pub fn register_with_inputs(&mut self, driver: Driver, inputs: &[ElementType]) {
+        let index = self.position(driver.type_, &driver.name).unwrap_or(self.drivers.len());
+        self.register(driver);
+        self.inputs[index] = inputs.to_vec();
+    }
+
+    pub(crate) fn inputs(&self, type_: ElementType, name: &str) -> Option<&[ElementType]> {
+        self.position(type_, name).map(|index| self.inputs[index].as_slice())
+    }
+
+    fn position(&self, type_: ElementType, name: &str) -> Option<usize> {
+        self.drivers.iter().position(|driver| driver.type_ == type_ && driver.name == name)
     }
 
     pub fn lookup(&self, type_: ElementType, name: &str) -> Option<&Driver> {

@@ -1,0 +1,11 @@
+ok	dev+nvme:/#dev+gpt:/?id.index=1#ns+ext4:/x#dat:
+ok	smb://host/share/file
+ok	dev+disk:/#ns+ext4:/disk.img#dev+gpt:/?id.index=1#ns+ext4:/x
+ok	unipath://12345678-1234-1234-1234-123456789abc.example/#ns+ext4:/x
+error	dev+nvme:/#dev+unknown:/#ns+ext4:/x
+error	dev+nvme:/disk
+error	ns+ext4:/x
+error	dev+nvme:/#ns+ext4:/#dat:
+error	dev+nvme:/#dev+usb:/
+error	dev+nvme:/#dat+gzip:/
+info	ns+custom:/file

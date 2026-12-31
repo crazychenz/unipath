@@ -51,23 +51,42 @@ pub struct Param {
 }
 
 /// An annotation: a query key with a reserved prefix and something after it.
-#[derive(Clone, Debug, PartialEq, Eq)]
+#[derive(Clone, Debug)]
 pub struct Filter {
     key: Vec<u8>,
     pub value: Vec<u8>,
+    source: Option<&'static str>,
 }
 
 impl Filter {
     /// `None` unless `key` starts with a reserved prefix and names something after it.
     pub fn new(key: &[u8], value: &[u8]) -> Option<Self> {
         let ok = RESERVED_PREFIXES.iter().any(|p| key.starts_with(p) && key.len() > p.len());
-        ok.then(|| Self { key: key.to_vec(), value: value.to_vec() })
+        ok.then(|| Self { key: key.to_vec(), value: value.to_vec(), source: None })
+    }
+
+    /// Report where a resolver read this fact. Provenance is not part of path identity.
+    pub fn source(&self) -> Option<&'static str> {
+        self.source
+    }
+
+    pub fn with_source(mut self, source: &'static str) -> Self {
+        self.source = Some(source);
+        self
     }
 
     pub fn key(&self) -> &[u8] {
         &self.key
     }
 }
+
+impl PartialEq for Filter {
+    fn eq(&self, other: &Self) -> bool {
+        self.key == other.key && self.value == other.value
+    }
+}
+
+impl Eq for Filter {}
 
 /// One encapsulation: a driver, a locator and annotations.
 #[derive(Clone, Debug, PartialEq, Eq)]

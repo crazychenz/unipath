@@ -12,7 +12,7 @@ PPARSE-DRAFT.md  a proposal: byte ranges, nodes, references
 testdata/        examples that all programs must agree on
 golang/          the command as one file without dependencies
 python/          the library, and the same command
-rust/            the notation only, for use in other programs
+rust/            the notation and optional operating system resolvers
 docs/notes/      research, and a list of all differences
 docs/manual/     the unipath manual
 ```
@@ -30,12 +30,12 @@ They aren't three copies of the same thing:
 | made for | a computer that you may not install anything on | your own programs | being built into others, even without an operating system |
 | writes unipaths | yes | yes | yes |
 | reads them | no | yes | yes |
-| checks chains | no | yes | no |
-| `unipath resolve` | yes | yes | no |
+| checks chains | no | yes | yes |
+| `unipath resolve` | yes | yes | yes, with `cli` |
 | rules for `slice` and `pparse` steps | yes | yes | yes |
 | depends on | nothing at run time | nothing but Python, 3.9 or later | nothing |
 
-If you've found a disk in an old computer and want to know what's on it, you want the Go program: copy one file there, and run it. If you're writing a tool, you want the Python package. The Rust crate makes no use of files at all, and it works with bytes instead of text. We'll see why in the chapter on names.
+If you've found a disk in an old computer and want to know what's on it, you want the Go program: copy one file there, and run it. If you're writing a tool, you want the Python package. The default Rust crate works with byte names and does no I/O. The `resolve` feature adds Linux and Windows probing for programs that need to find the backing device.
 
 ## The Python package
 
